@@ -1,0 +1,1 @@
+import{h as r}from"./chunk-K7JKY3TU.js";import{G as o,r as a}from"./chunk-BRJAP3QR.js";import{d as e,ra as i}from"./chunk-S7S4MM3C.js";var n=(()=>{class t{static \u0275fac=function(m){return new(m||t)};static \u0275mod=i({type:t});static \u0275inj=e({imports:[o,a,r,o]})}return t})();export{n as a};

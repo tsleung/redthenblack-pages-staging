@@ -1,0 +1,1 @@
+var e="onboarding_completed_";function n(t){let o=`${e}${t}`;return localStorage.getItem(o)==="true"}function r(t){let o=`${e}${t}`;localStorage.setItem(o,"true")}function i(t){let o=`${e}${t}`;localStorage.removeItem(o)}export{n as a,r as b,i as c};

@@ -1,0 +1,1 @@
+import{a as r}from"./chunk-Y7E6BTLQ.js";import{c as a}from"./chunk-S7S4MM3C.js";var o=class e{flags=r.featureFlags;isEnabled(t){return this.flags[t]??!1}static \u0275fac=function(n){return new(n||e)};static \u0275prov=a({token:e,factory:e.\u0275fac,providedIn:"root"})};export{o as a};

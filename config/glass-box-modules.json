@@ -1,0 +1,1093 @@
+{
+  "meta": {
+    "lastPublished": "2025-11-28T00:00:00Z",
+    "version": "1.0.0",
+    "githubBaseUrl": "https://github.com/tsleung/redthenblack-pages-staging/blob/gh-pages/source"
+  },
+  "auditStatus": {
+    "allocation-optimization": {
+      "status": "RESOLVED",
+      "incidentId": "AUDIT-2025-001",
+      "auditReason": "Return model consistency review - MDP optimizer uses deck-based discrete returns while display simulation uses GBM parametric returns",
+      "discoveredDate": "2025-12-26",
+      "resolvedDate": "2025-12-26",
+      "resolution": "Unified on deck-based historical bootstrap simulation for both optimizer and display. Created simulation-core.ts as single source of truth. Fixed horizon mismatch. Re-enabled optimizer display.",
+      "affectedFeatures": [
+        "allocation-explorer",
+        "lifecycle-allocation-optimizer"
+      ]
+    }
+  },
+  "modules": [
+    {
+      "id": "loan-amortization",
+      "name": "Loan Amortization Calculator",
+      "category": "calculator",
+      "summary": "Standard amortization formulas with IRR/NPV analysis for prepayment strategies",
+      "complexity": "beginner",
+      "researchClaims": [
+        "BANDWIDTH_TAX_DEBT"
+      ],
+      "sourceFiles": [
+        {
+          "path": "src/app/open-source/loan-amortization.utils.ts",
+          "lastUpdated": "2025-11-28",
+          "linesOfCode": 407,
+          "purpose": "Core amortization calculations",
+          "keyFunctions": [
+            "calculateAmortizationSummary",
+            "calculateIrrCashFlows",
+            "calculatePrepaymentNPV",
+            "calculateRealSchedule"
+          ]
+        },
+        {
+          "path": "src/app/open-source/financial.utils.ts",
+          "lastUpdated": "2025-11-28",
+          "purpose": "Shared financial primitives",
+          "keyFunctions": [
+            "calculateAmortizationSchedule",
+            "calculateIRR"
+          ]
+        }
+      ],
+      "usedByTools": [
+        "loan-amortization-calculator",
+        "mortgage-decision-modeler"
+      ],
+      "dependsOn": [
+        "financial-utils"
+      ],
+      "steps": [
+        {
+          "id": 1,
+          "title": "Calculate Monthly Payment",
+          "description": "Using the standard amortization formula, we calculate the fixed monthly payment that will pay off the loan over the specified term. This payment stays constant throughout the loan.",
+          "codeReference": "financial.utils.ts:calculateAmortizationSchedule",
+          "example": {
+            "before": "$300,000 loan at 7% for 30 years",
+            "action": "Apply formula: M = P × [r(1+r)^n] / [(1+r)^n - 1]\nwhere r = 0.07/12 = 0.00583, n = 360",
+            "after": "Monthly payment: $1,995.91"
+          }
+        },
+        {
+          "id": 2,
+          "title": "Generate Amortization Schedule",
+          "description": "For each month, we calculate how much of the payment goes to interest vs principal. Early payments are mostly interest; later payments are mostly principal.",
+          "codeReference": "financial.utils.ts:calculateAmortizationSchedule",
+          "example": {
+            "before": "Month 1: Balance = $300,000",
+            "action": "Interest = $300,000 × (7%/12) = $1,750\nPrincipal = $1,995.91 - $1,750 = $245.91",
+            "after": "Month 1: Interest $1,750 | Principal $245.91 | New Balance $299,754.09"
+          }
+        },
+        {
+          "id": 3,
+          "title": "Apply Extra Payments",
+          "description": "When extra payments are made, they go entirely toward principal. This reduces the balance faster, which means less interest accrues in future months.",
+          "codeReference": "loan-amortization.utils.ts:line 229-242",
+          "example": {
+            "before": "Standard payment: $1,995.91/month",
+            "action": "Add $500/month extra payment\nExtra goes 100% to principal",
+            "after": "New effective payment: $2,495.91/month\nLoan paid off in ~21 years instead of 30"
+          }
+        },
+        {
+          "id": 4,
+          "title": "Calculate Interest Savings",
+          "description": "By comparing the total interest paid with and without extra payments, we can quantify exactly how much you save.",
+          "codeReference": "loan-amortization.utils.ts:calculateInterestSavings",
+          "example": {
+            "before": "Total interest without extra: $418,527",
+            "action": "Total interest with $500/month extra: $225,148\nDifference = $418,527 - $225,148",
+            "after": "Interest saved: $193,379"
+          }
+        },
+        {
+          "id": 5,
+          "title": "Calculate IRR of Prepayment",
+          "description": "We treat extra payments as an investment. The 'return' is the interest you don't pay. IRR tells you the annualized return rate of this 'investment.'",
+          "codeReference": "loan-amortization.utils.ts:calculateIrrCashFlows",
+          "example": {
+            "before": "Extra payments: $500/month for 252 months",
+            "action": "Build cash flow series:\n- Outflows: -$500/month (your extra payments)\n- Inflows: +$1,995.91/month after payoff (payments you don't make)",
+            "after": "IRR ≈ 7% (equals your mortgage rate—this is always true for prepayment)"
+          }
+        },
+        {
+          "id": 6,
+          "title": "Calculate NPV of Prepayment",
+          "description": "NPV discounts future savings to present value. If you expect 8% stock returns, is prepaying at 7% a good deal? NPV answers this.",
+          "codeReference": "loan-amortization.utils.ts:calculatePrepaymentNPV",
+          "example": {
+            "before": "Expected stock return: 8%\nMortgage rate: 7%",
+            "action": "Discount future savings at 8%\nNPV = Σ(savings_t / 1.08^t) - extra_payments",
+            "after": "NPV < 0 means investing beats prepaying\nNPV > 0 means prepaying beats investing"
+          }
+        },
+        {
+          "id": 7,
+          "title": "Calculate Real (Inflation-Adjusted) Payments",
+          "description": "A $2,000 payment today is worth more than $2,000 in 20 years. We adjust for inflation to show the true burden of payments over time.",
+          "codeReference": "loan-amortization.utils.ts:calculateRealSchedule",
+          "example": {
+            "before": "Nominal payment: $1,995.91/month\nExpected inflation: 3%/year",
+            "action": "Real value = Nominal / (1 + inflation)^years\nYear 20: $1,995.91 / (1.03)^20",
+            "after": "Year 20 real value: $1,105 (in today's dollars)\nFixed debt becomes easier to pay over time"
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Monthly Payment",
+          "plain": "M = P × [r(1+r)^n] / [(1+r)^n - 1]",
+          "variables": {
+            "M": "Monthly payment",
+            "P": "Principal (loan amount)",
+            "r": "Monthly interest rate (annual rate / 12)",
+            "n": "Total number of payments"
+          }
+        },
+        {
+          "name": "Internal Rate of Return (IRR)",
+          "plain": "0 = Σ(CF_t / (1+IRR)^t) for t = 0 to n",
+          "variables": {
+            "CF_t": "Cash flow at time t",
+            "IRR": "Internal rate of return (solved iteratively)",
+            "n": "Number of periods"
+          }
+        }
+      ],
+      "designDecisions": [
+        {
+          "question": "Why show IRR on prepayment savings?",
+          "answer": "Prepaying a loan is effectively an investment—you trade cash today for reduced interest payments tomorrow. Showing IRR enables direct comparison with alternative investments like index funds.",
+          "alternatives": [
+            "Total interest saved only",
+            "Payoff date comparison only"
+          ]
+        },
+        {
+          "question": "Why calculate real (inflation-adjusted) payments?",
+          "answer": "A $2,000 payment in year 30 isn't worth the same as $2,000 today. Showing real values reveals how fixed-rate debt becomes less burdensome over time due to inflation.",
+          "alternatives": [
+            "Show nominal values only"
+          ]
+        },
+        {
+          "question": "Why include NPV analysis?",
+          "answer": "NPV discounts future savings to present value, helping you compare prepayment returns against opportunity cost of alternative investments at your expected return rate.",
+          "alternatives": [
+            "Total savings without discounting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "job-offer-comparison",
+      "name": "Job Offer Comparison Calculator",
+      "category": "calculator",
+      "summary": "Location-aware total compensation analysis with tax modeling",
+      "complexity": "beginner",
+      "researchClaims": [
+        "FLEXIBILITY_WTP",
+        "STEM_PREMIUM_EROSION",
+        "SKILL_OBSOLESCENCE",
+        "OPTION_VALUE_EDUCATION"
+      ],
+      "sourceFiles": [
+        {
+          "path": "src/app/open-source/job-offer-calculations.util.ts",
+          "lastUpdated": "2025-11-28",
+          "linesOfCode": 169,
+          "purpose": "Job offer financial calculations",
+          "keyFunctions": [
+            "calculateTotalTaxRate",
+            "calculateNetSavings",
+            "calculateAdjustedCostOfLiving",
+            "estimateFederalTaxRate"
+          ]
+        }
+      ],
+      "usedByTools": [
+        "job-offer-comparison"
+      ],
+      "dependsOn": [],
+      "formulas": [
+        {
+          "name": "Net Annual Savings",
+          "plain": "Net Savings = After-Tax Income - (Adjusted COL + Housing)",
+          "variables": {
+            "After-Tax Income": "Cash Compensation × (1 - Total Tax Rate)",
+            "Adjusted COL": "Base COL × (Location Index / 100)",
+            "Housing": "Monthly Rent × 12"
+          }
+        },
+        {
+          "name": "Total Tax Rate",
+          "plain": "Total Tax = Federal Rate + State Rate + Local Rate",
+          "variables": {
+            "Federal Rate": "Marginal rate based on income bracket",
+            "State Rate": "State income tax percentage",
+            "Local Rate": "City/local income tax percentage"
+          }
+        }
+      ],
+      "designDecisions": [
+        {
+          "question": "Why use marginal tax rate instead of effective rate?",
+          "answer": "We use simplified marginal brackets for quick estimation. For precision, users can override with their actual effective rate in the tool.",
+          "alternatives": [
+            "Full progressive tax simulation",
+            "User-input-only rates"
+          ]
+        },
+        {
+          "question": "Why separate cost-of-living from housing?",
+          "answer": "Housing is the most variable expense by location and often the biggest line item. Separating it allows users to input actual rent while using an index for other costs.",
+          "alternatives": [
+            "Single blended COL index"
+          ]
+        }
+      ],
+      "bugFixes": [
+        {
+          "date": "2025-11",
+          "issue": "Double-subtraction bug",
+          "description": "Net income was being calculated as (afterTax - COL - housing), then passed to services that subtracted COL again. Fixed by using gross after-tax income.",
+          "lesson": "Always trace data flow end-to-end when expenses appear in multiple places."
+        }
+      ]
+    },
+    {
+      "id": "tax-calculator",
+      "name": "Tax Calculation Engine",
+      "category": "engine",
+      "summary": "Policy-based tax calculations with progressive brackets, exemptions, and penalties",
+      "complexity": "intermediate",
+      "sourceFiles": [
+        {
+          "path": "src/app/open-source/tax-calculator.ts",
+          "lastUpdated": "2025-11-28",
+          "linesOfCode": 448,
+          "purpose": "Core tax calculation logic",
+          "keyFunctions": [
+            "calculateTax",
+            "calculateEffectiveTaxRate",
+            "calculateMarginalTaxRate",
+            "calculateProgressiveTax"
+          ]
+        },
+        {
+          "path": "src/app/open-source/policy.types.ts",
+          "lastUpdated": "2025-11-28",
+          "purpose": "Tax rule type definitions"
+        }
+      ],
+      "usedByTools": [
+        "time-diversification-simulator",
+        "crisis-resilience-simulator"
+      ],
+      "dependsOn": [
+        "policy-types"
+      ],
+      "formulas": [
+        {
+          "name": "Progressive Tax Calculation",
+          "plain": "Tax = Σ(Amount in Bracket × Bracket Rate) for each bracket",
+          "variables": {
+            "Bracket": "Income range with associated rate",
+            "Amount in Bracket": "min(Income, Next Threshold) - Current Threshold"
+          }
+        },
+        {
+          "name": "Effective Tax Rate",
+          "plain": "Effective Rate = Total Tax / Taxable Amount",
+          "variables": {
+            "Total Tax": "Sum of tax from all brackets plus penalties",
+            "Taxable Amount": "Original amount after exemptions applied"
+          }
+        }
+      ],
+      "designDecisions": [
+        {
+          "question": "Why use policy-based tax rules instead of hardcoded account types?",
+          "answer": "Different jurisdictions have different tax rules. A UK ISA behaves differently than a US Roth IRA. Policy-based rules let us model any account type without code changes.",
+          "alternatives": [
+            "Hardcode US account types only"
+          ]
+        },
+        {
+          "question": "Why separate exemptions from penalties?",
+          "answer": "Exemptions reduce taxable income before tax calculation. Penalties are added after tax is computed. This distinction matters for accurate calculation order.",
+          "alternatives": [
+            "Combined exemption/penalty system"
+          ]
+        },
+        {
+          "question": "Why track lifetime and annual exemptions separately?",
+          "answer": "Some tax rules have both (e.g., capital gains exemptions). Tracking them separately enables accurate multi-year simulation.",
+          "alternatives": [
+            "Single exemption pool"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simulation-engine",
+      "name": "Simulation Engine",
+      "category": "engine",
+      "summary": "Core Monte Carlo simulation engine for multi-period financial modeling",
+      "complexity": "advanced",
+      "researchClaims": [
+        "SATISFICING_WELLBEING",
+        "PROCESS_SATISFACTION",
+        "MONTE_CARLO_METHODOLOGY",
+        "LIFECYCLE_INVESTING"
+      ],
+      "sourceFiles": [
+        {
+          "path": "src/app/open-source/simulation.ts",
+          "lastUpdated": "2025-11-28",
+          "linesOfCode": 779,
+          "purpose": "Core simulation engine",
+          "keyFunctions": [
+            "run",
+            "runSinglePeriod",
+            "processAccount",
+            "rebalanceAccount",
+            "distributeCashFlows"
+          ]
+        },
+        {
+          "path": "src/app/open-source/simulation.types.ts",
+          "lastUpdated": "2025-11-28",
+          "purpose": "Simulation type definitions"
+        }
+      ],
+      "usedByTools": [
+        "time-diversification-simulator",
+        "crisis-resilience-simulator",
+        "scenario-analysis"
+      ],
+      "dependsOn": [
+        "tax-calculator",
+        "policy-types"
+      ],
+      "designDecisions": [
+        {
+          "question": "Why rebalance at the END of each period?",
+          "answer": "Growth happens first, then rebalancing. This models real-world behavior where you invest new money and then adjust allocations. The order affects compounding.",
+          "alternatives": [
+            "Rebalance at start of period",
+            "Continuous rebalancing"
+          ]
+        },
+        {
+          "question": "Why use real (inflation-adjusted) returns internally?",
+          "answer": "Running in real terms simplifies analysis—you're comparing purchasing power, not nominal dollars. We convert back to nominal for display when needed.",
+          "alternatives": [
+            "Nominal returns with separate inflation adjustment"
+          ]
+        },
+        {
+          "question": "Why support multiple account types?",
+          "answer": "Tax-advantaged accounts (401k, Roth IRA, HSA) behave differently than taxable accounts. Multi-account modeling enables realistic tax-aware strategies.",
+          "alternatives": [
+            "Single pooled account model"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "random",
+      "name": "Random Number Generation",
+      "category": "concept",
+      "summary": "Seedable PRNG with FNV-1a hashing, Linear Congruential Generator, and Fisher-Yates shuffle for reproducible Monte Carlo simulations",
+      "complexity": "intermediate",
+      "sourceFiles": [
+        {
+          "path": "src/app/open-source/random.ts",
+          "lastUpdated": "2025-11-28",
+          "linesOfCode": 246,
+          "purpose": "Seedable PRNG and distribution functions",
+          "keyFunctions": [
+            "SeedManager.getSeed",
+            "SeededRandom.next",
+            "SeededRandom.nextGaussian",
+            "sampleDiscreteDistribution",
+            "getShuffledDeck"
+          ]
+        }
+      ],
+      "usedByTools": [
+        "time-diversification-simulator",
+        "crisis-resilience-simulator",
+        "scenario-analysis"
+      ],
+      "dependsOn": [],
+      "steps": [
+        {
+          "id": 1,
+          "title": "Generate Collision-Free Seeds",
+          "description": "Monte Carlo simulations need multiple independent random streams (market returns, inflation, real estate). SeedManager uses FNV-1a hashing to combine the base seed with a 'seed space' identifier, preventing accidental correlation between streams.",
+          "codeReference": "random.ts:SeedManager.getSeed",
+          "example": {
+            "before": "Base seed: 12345, Need: independent market + inflation streams",
+            "action": "Market seed = FNV-1a(12345 + 'SIMULATION')\nInflation seed = FNV-1a(12345 + 'REGIME_INFLATION')",
+            "after": "Two completely different seed values that produce uncorrelated sequences"
+          }
+        },
+        {
+          "id": 2,
+          "title": "Generate Uniform Random Numbers (LCG)",
+          "description": "SeededRandom implements a Linear Congruential Generator—a deterministic formula that produces pseudo-random numbers. Given the same seed, it always produces the same sequence. Uses the classic 'minimal standard' parameters (a=16807, m=2³¹-1).",
+          "codeReference": "random.ts:SeededRandom.next",
+          "example": {
+            "before": "Seed = 12345",
+            "action": "next_seed = (16807 × 12345) mod (2³¹ - 1)\nrandom_value = next_seed / (2³¹ - 1)",
+            "after": "Random value: 0.09663 (in range [0, 1))"
+          }
+        },
+        {
+          "id": 3,
+          "title": "Generate Gaussian Random Numbers",
+          "description": "Market returns are often modeled as normally distributed. We use the Box-Muller transform to convert pairs of uniform random numbers into Gaussian (normal) random numbers with specified mean and standard deviation.",
+          "codeReference": "random.ts:SeededRandom.nextGaussian",
+          "example": {
+            "before": "Two uniform randoms: u1=0.5, u2=0.3",
+            "action": "z = √(-2 ln(u1)) × cos(2π × u2)\nvalue = mean + (z × stdDev)",
+            "after": "Gaussian random with mean 0.07 (7% return), stdDev 0.15 (15% volatility)"
+          }
+        },
+        {
+          "id": 4,
+          "title": "Sample from Weighted Distributions",
+          "description": "Some simulations need to pick from discrete outcomes with different probabilities (e.g., regime transitions: 80% stay, 15% recession, 5% boom). We convert probabilities to cumulative distribution, then use binary search for efficient sampling.",
+          "codeReference": "random.ts:sampleDiscreteDistribution",
+          "example": {
+            "before": "Weights: [0.8, 0.15, 0.05] for [Normal, Recession, Boom]",
+            "action": "CDF: [0.8, 0.95, 1.0]\nRandom = 0.92 → binary search → index 1",
+            "after": "Sampled outcome: Recession"
+          }
+        },
+        {
+          "id": 5,
+          "title": "Shuffle with Fisher-Yates",
+          "description": "To draw from historical returns without replacement, we need to shuffle the deck. Fisher-Yates produces a uniformly random permutation by swapping each element with a random element from the remaining unshuffled portion.",
+          "codeReference": "random.ts:getShuffledDeck",
+          "example": {
+            "before": "Historical returns: [12%, -5%, 8%, 15%, 3%]",
+            "action": "For i=4 to 1: swap element[i] with element[random(0..i)]",
+            "after": "Shuffled: [8%, 15%, -5%, 3%, 12%] (uniform random permutation)"
+          }
+        },
+        {
+          "id": 6,
+          "title": "Cycle Through Deck Without Replacement",
+          "description": "For simulations needing all historical values used before repeating, we shuffle the deck and draw sequentially. When exhausted, reshuffle with a new random state and continue. This ensures uniform coverage of historical scenarios.",
+          "codeReference": "random.ts:getShuffledDeckWithoutReplacement",
+          "example": {
+            "before": "Need 50 years of returns from 30-year history",
+            "action": "Draw all 30, reshuffle, draw 20 more",
+            "after": "All 30 historical years appear at least once before any repeats"
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Linear Congruential Generator (LCG)",
+          "plain": "X_{n+1} = (a × X_n) mod m",
+          "variables": {
+            "X_n": "Current state (seed)",
+            "X_{n+1}": "Next state",
+            "a": "Multiplier (16807 for minimal standard)",
+            "m": "Modulus (2³¹ - 1 = 2,147,483,647)"
+          }
+        },
+        {
+          "name": "FNV-1a Hash (Seed Collision Prevention)",
+          "plain": "hash = FNV_offset XOR byte; hash = hash × FNV_prime",
+          "variables": {
+            "FNV_offset": "2166136261 (32-bit offset basis)",
+            "FNV_prime": "16777619 (32-bit FNV prime)",
+            "byte": "Each byte of input string",
+            "XOR": "Bitwise exclusive OR"
+          }
+        },
+        {
+          "name": "Box-Muller Transform (Gaussian Generation)",
+          "plain": "z = √(-2 ln(u₁)) × cos(2π × u₂)",
+          "variables": {
+            "z": "Standard normal random (mean=0, stdDev=1)",
+            "u₁, u₂": "Two independent uniform random numbers [0,1)",
+            "ln": "Natural logarithm"
+          }
+        },
+        {
+          "name": "Fisher-Yates Shuffle",
+          "plain": "For i = n-1 to 1: swap(array[i], array[random(0..i)])",
+          "variables": {
+            "n": "Array length",
+            "random(0..i)": "Uniform random integer from 0 to i inclusive",
+            "swap": "Exchange two elements"
+          }
+        }
+      ],
+      "designDecisions": [
+        {
+          "question": "Why use seedable random numbers?",
+          "answer": "Seeds enable reproducible simulations. Given the same seed, you get the same sequence of 'random' numbers. This is essential for debugging, testing, and comparing scenarios with identical market conditions (apples-to-apples comparison).",
+          "alternatives": [
+            "True random (non-reproducible)",
+            "Crypto-secure random (overkill for simulation)"
+          ]
+        },
+        {
+          "question": "Why implement our own PRNG instead of Math.random()?",
+          "answer": "Math.random() is not seedable in JavaScript—you cannot set its initial state. Our LCG implementation accepts a seed value and produces deterministic sequences. We use the 'minimal standard' parameters (a=16807, m=2³¹-1) which have been proven to have good statistical properties.",
+          "alternatives": [
+            "Math.random() with external state",
+            "Mersenne Twister (slower, higher quality)"
+          ]
+        },
+        {
+          "question": "Why use FNV-1a hashing for seed spaces?",
+          "answer": "Naive approaches like 'baseSeed + offset' create correlated sequences. FNV-1a is a fast, well-distributed hash that ensures completely different seed values for each space. This prevents spurious correlations between what should be independent random processes.",
+          "alternatives": [
+            "Simple offset (correlated)",
+            "SHA-256 (overkill)",
+            "Separate seeds per stream"
+          ]
+        },
+        {
+          "question": "Why define explicit SeedSpace enum?",
+          "answer": "Monte Carlo simulations have multiple random processes: market returns, inflation, real estate appreciation, interest rates. Explicit seed spaces document what random streams exist and prevent accidentally reusing the same stream for different purposes.",
+          "alternatives": [
+            "Ad-hoc string identifiers",
+            "Single shared random stream"
+          ]
+        },
+        {
+          "question": "Why use Fisher-Yates instead of sort-by-random?",
+          "answer": "Sorting by random keys (array.sort(() => Math.random() - 0.5)) is biased—some permutations are more likely than others. Fisher-Yates produces uniformly distributed permutations in O(n) time with O(1) extra space.",
+          "alternatives": [
+            "Sort by random key (biased)",
+            "Reservoir sampling (for streams)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "policy-types",
+      "name": "Policy-Based Account System",
+      "category": "concept",
+      "summary": "Composable, jurisdiction-agnostic account policies for tax treatment, contributions, and withdrawals. Replaces hardcoded account types with flexible user-defined rules.",
+      "complexity": "advanced",
+      "researchClaims": [
+        "CHOICE_OVERLOAD_401K"
+      ],
+      "sourceFiles": [
+        {
+          "path": "src/app/open-source/policy.types.ts",
+          "lastUpdated": "2025-11-28",
+          "linesOfCode": 198,
+          "purpose": "Type definitions for policy-based account configuration",
+          "keyFunctions": [
+            "TaxBracket",
+            "TaxRule",
+            "TaxTreatmentPolicy",
+            "ContributionPolicy",
+            "WithdrawalPolicy",
+            "AccountPolicy"
+          ]
+        }
+      ],
+      "usedByTools": [
+        "time-diversification-simulator",
+        "crisis-resilience-simulator",
+        "scenario-analysis"
+      ],
+      "dependsOn": [],
+      "steps": [
+        {
+          "id": 1,
+          "title": "Define Tax Rules for Events",
+          "description": "Each taxable event (contribution, growth, rebalancing, withdrawal, dividend, interest) can have its own TaxRule. A rule specifies the tax rate (flat or progressive), exemptions, and penalties. This lets you model any account type from any jurisdiction.",
+          "codeReference": "policy.types.ts:TaxRule",
+          "example": {
+            "before": "Need to model a Roth IRA: tax on contribution, no tax on qualified withdrawal",
+            "action": "contributionTax: { taxableEventType: 'contribution', taxRate: 0.22 }\nwithdrawalTax: { exemptions: { ageThreshold: 59.5 }, penalties: { earlyWithdrawalPenalty: 0.10 } }",
+            "after": "Roth behavior: taxed going in, tax-free coming out after 59.5"
+          }
+        },
+        {
+          "id": 2,
+          "title": "Configure Progressive Tax Brackets",
+          "description": "Instead of a flat rate, you can define progressive brackets. Each bracket has a threshold and rate—income is taxed at increasing rates as it crosses thresholds. This enables accurate modeling of federal income tax on withdrawals.",
+          "codeReference": "policy.types.ts:TaxBracket",
+          "example": {
+            "before": "Need realistic income tax on 401k withdrawal",
+            "action": "taxRate: [\n  { threshold: 0, rate: 0.10 },\n  { threshold: 11000, rate: 0.12 },\n  { threshold: 44725, rate: 0.22 },\n  { threshold: 95375, rate: 0.24 }\n]",
+            "after": "Withdrawal taxed at progressive rates matching 2024 brackets"
+          }
+        },
+        {
+          "id": 3,
+          "title": "Apply Exemptions and Limits",
+          "description": "Many tax rules have exemptions—annual limits, lifetime limits, or age thresholds. Capital gains often have annual exemptions. Some accounts become tax-free after a certain age. These are configured per TaxRule.",
+          "codeReference": "policy.types.ts:TaxRule.exemptions",
+          "example": {
+            "before": "UK capital gains: first £6,000/year tax-free",
+            "action": "exemptions: { annualLimit: 6000 }",
+            "after": "Only gains above £6,000 are taxed each year"
+          }
+        },
+        {
+          "id": 4,
+          "title": "Define Contribution Limits and Matching",
+          "description": "ContributionPolicy sets annual limits, catch-up contributions (for age 50+), employer matching formulas, and vesting schedules. This models 401k, 403b, TSP, and similar employer plans accurately.",
+          "codeReference": "policy.types.ts:ContributionPolicy",
+          "example": {
+            "before": "Model a 401k with $23,000 limit, 50% match up to 6%",
+            "action": "annualLimit: 23000,\ncatchUpContributionAge: 50,\ncatchUpContributionAmount: 7500,\nemployerMatch: { matchPercentage: 0.50, matchLimit: 0.06 }",
+            "after": "Full 401k rules: limit, catch-up, and employer match applied"
+          }
+        },
+        {
+          "id": 5,
+          "title": "Configure Withdrawal Rules",
+          "description": "WithdrawalPolicy defines when penalty-free withdrawals are allowed, early withdrawal penalties, and required minimum distributions (RMDs). This models retirement account withdrawal rules accurately.",
+          "codeReference": "policy.types.ts:WithdrawalPolicy",
+          "example": {
+            "before": "Model traditional IRA: 10% penalty before 59.5, RMDs at 73",
+            "action": "penaltyFreeWithdrawalAge: 59.5,\nearlyWithdrawalPenalty: 0.10,\nminimumDistributionAge: 73,\nminimumDistributionPercentage: 0.04",
+            "after": "IRA withdrawal rules enforced in simulation"
+          }
+        },
+        {
+          "id": 6,
+          "title": "Compose Complete Account Policy",
+          "description": "AccountPolicy combines tax treatment, contributions, and withdrawals into a single composable unit. You can mix and match policies to create any account type—standard US accounts, UK ISAs, Canadian TFSAs, or custom strategies.",
+          "codeReference": "policy.types.ts:AccountPolicy",
+          "example": {
+            "before": "Need to model a custom 'shadow Roth' taxable brokerage strategy",
+            "action": "Create AccountPolicy with:\n- taxTreatment: capital gains tax with annual exemption\n- contributions: no limit, no match\n- withdrawals: no penalties, no RMDs",
+            "after": "Custom account behaves exactly as configured"
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Progressive Tax Calculation",
+          "plain": "Tax = Σ(Amount in Bracket × Bracket Rate)",
+          "variables": {
+            "Bracket Rate": "Tax rate for income in that bracket",
+            "Amount in Bracket": "min(Income, Next Threshold) - Current Threshold",
+            "Σ": "Sum across all brackets income falls into"
+          }
+        },
+        {
+          "name": "Employer Match Calculation",
+          "plain": "Match = min(Employee Contribution × Match%, Salary × Match Limit)",
+          "variables": {
+            "Employee Contribution": "Amount employee contributes",
+            "Match%": "Employer match percentage (e.g., 50%)",
+            "Salary": "Employee's annual salary",
+            "Match Limit": "Maximum match as % of salary (e.g., 6%)"
+          }
+        },
+        {
+          "name": "Early Withdrawal Penalty",
+          "plain": "Penalty = Withdrawal × Penalty Rate × (Age < Threshold)",
+          "variables": {
+            "Withdrawal": "Amount withdrawn",
+            "Penalty Rate": "Penalty percentage (e.g., 10%)",
+            "Age < Threshold": "1 if below penalty-free age, 0 otherwise"
+          }
+        }
+      ],
+      "designDecisions": [
+        {
+          "question": "Why use policies instead of hardcoded account types (401k, Roth IRA, etc.)?",
+          "answer": "Hardcoded types only work for US accounts. A UK ISA, Canadian TFSA, or Australian Super all behave differently. Policy-based configuration lets users model ANY account type from ANY jurisdiction without code changes.",
+          "alternatives": [
+            "Hardcode major US account types",
+            "Dropdown with 20+ predefined types"
+          ]
+        },
+        {
+          "question": "Why separate tax rules by event type?",
+          "answer": "Different events are taxed differently. Contributions may be pre-tax (401k) or post-tax (Roth). Growth may be tax-free (Roth) or taxed annually (some international accounts). Separating by event type provides maximum flexibility.",
+          "alternatives": [
+            "Single 'tax rate' per account",
+            "Pre-tax/post-tax binary flag"
+          ]
+        },
+        {
+          "question": "Why use readonly types throughout?",
+          "answer": "Policies should be immutable—once configured, they shouldn't change during simulation. Readonly types enforce this at compile time, preventing accidental mutation bugs.",
+          "alternatives": [
+            "Mutable types with defensive copying",
+            "Object.freeze() at runtime"
+          ]
+        },
+        {
+          "question": "Why make all policy fields optional?",
+          "answer": "Not all rules apply to all accounts. A taxable brokerage has no contribution limits. A UK ISA has no early withdrawal penalty. Optional fields mean you only specify what's relevant—no dummy values for inapplicable rules.",
+          "alternatives": [
+            "Required fields with 'N/A' values",
+            "Multiple interface variants"
+          ]
+        },
+        {
+          "question": "Why include vesting schedules in ContributionPolicy?",
+          "answer": "Employer matches often vest over time (e.g., 20% per year for 5 years). Modeling this correctly is important for job change scenarios—unvested employer contributions are forfeited.",
+          "alternatives": [
+            "Assume 100% vesting",
+            "Separate vesting as independent policy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "financial-utils",
+      "name": "Financial Utilities",
+      "category": "concept",
+      "summary": "Core financial primitives: IRR, NPV, amortization, CAGR, Sharpe ratio, geometric mean",
+      "complexity": "beginner",
+      "sourceFiles": [
+        {
+          "path": "src/app/open-source/financial.utils.ts",
+          "lastUpdated": "2025-11-28",
+          "linesOfCode": 185,
+          "purpose": "Foundational financial calculation functions used across multiple tools",
+          "keyFunctions": [
+            "calculateAmortizationSchedule",
+            "calculateIRR",
+            "calculateGeometricMean",
+            "calculateCagr",
+            "calculateSharpeRatio"
+          ]
+        }
+      ],
+      "usedByTools": [
+        "loan-amortization-calculator",
+        "mortgage-decision-modeler",
+        "time-diversification-simulator",
+        "real-estate-scenario"
+      ],
+      "dependsOn": [],
+      "steps": [
+        {
+          "id": 1,
+          "title": "Calculate Monthly Payment",
+          "description": "The amortization formula determines the fixed monthly payment for a loan. This payment remains constant throughout the loan term, though the split between principal and interest shifts over time.",
+          "codeReference": "financial.utils.ts:calculateAmortizationSchedule",
+          "example": {
+            "before": "$300,000 loan at 7% APR for 30 years",
+            "action": "Monthly rate = 7%/12 = 0.583%\nPayments = 360\nM = 300000 × [0.00583 × (1.00583)^360] / [(1.00583)^360 - 1]",
+            "after": "Monthly payment: $1,995.91"
+          }
+        },
+        {
+          "id": 2,
+          "title": "Generate Month-by-Month Schedule",
+          "description": "For each month, we calculate interest on the remaining balance, subtract from payment to get principal paid, and update the balance. This produces a complete amortization schedule.",
+          "codeReference": "financial.utils.ts:calculateAmortizationSchedule",
+          "example": {
+            "before": "Month 1: Balance = $300,000, Payment = $1,995.91",
+            "action": "Interest = $300,000 × 0.583% = $1,750\nPrincipal = $1,995.91 - $1,750 = $245.91\nNew Balance = $300,000 - $245.91",
+            "after": "Month 1: Interest $1,750 | Principal $245.91 | Balance $299,754.09"
+          }
+        },
+        {
+          "id": 3,
+          "title": "Apply Extra Payments",
+          "description": "Extra payments reduce principal directly, which means less interest accrues in subsequent months. The function handles both monthly extra payments and one-time lump sum payments.",
+          "codeReference": "financial.utils.ts:calculateAmortizationSchedule",
+          "example": {
+            "before": "Standard payment: $1,995.91, Extra: $500/month",
+            "action": "Total payment = $2,495.91\nExtra $500 goes 100% to principal",
+            "after": "Loan paid off in ~252 months instead of 360"
+          }
+        },
+        {
+          "id": 4,
+          "title": "Calculate Internal Rate of Return",
+          "description": "IRR finds the discount rate that makes NPV of cash flows equal zero. We use bisection method for numerical stability—iteratively narrowing the range until we find the rate.",
+          "codeReference": "financial.utils.ts:calculateIRR",
+          "example": {
+            "before": "Cash flows: [-$100,000, +$30,000, +$30,000, +$30,000, +$30,000]",
+            "action": "Find rate r where: -100K + 30K/(1+r) + 30K/(1+r)² + 30K/(1+r)³ + 30K/(1+r)⁴ = 0\nBisection: try r=0.1, check NPV, narrow range",
+            "after": "IRR = 7.71% annually"
+          }
+        },
+        {
+          "id": 5,
+          "title": "Calculate Geometric Mean Return",
+          "description": "Geometric mean is the correct way to average returns over multiple periods. Unlike arithmetic mean, it accounts for compounding—a 50% gain followed by 50% loss doesn't equal 0%.",
+          "codeReference": "financial.utils.ts:calculateGeometricMean",
+          "example": {
+            "before": "Annual returns: +20%, -10%, +15%, +5%",
+            "action": "Product = (1.20)(0.90)(1.15)(1.05) = 1.3041\nGeometric mean = 1.3041^(1/4) - 1",
+            "after": "Geometric mean return: 6.87%"
+          }
+        },
+        {
+          "id": 6,
+          "title": "Calculate Sharpe Ratio",
+          "description": "Sharpe ratio measures risk-adjusted return. It divides excess return (over risk-free rate) by standard deviation. Higher is better—more return per unit of risk.",
+          "codeReference": "financial.utils.ts:calculateSharpeRatio",
+          "example": {
+            "before": "Returns: 12%, 8%, 15%, 6% | Risk-free: 2%",
+            "action": "Mean = 10.25%, Std Dev = 3.77%\nSharpe = (10.25% - 2%) / 3.77%",
+            "after": "Sharpe Ratio: 2.19"
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Monthly Payment (Amortization)",
+          "plain": "M = P × [r(1+r)^n] / [(1+r)^n - 1]",
+          "variables": {
+            "M": "Monthly payment amount",
+            "P": "Principal (loan amount)",
+            "r": "Monthly interest rate (annual rate / 12)",
+            "n": "Total number of payments"
+          }
+        },
+        {
+          "name": "Internal Rate of Return (IRR)",
+          "plain": "0 = Σ(CF_t / (1+IRR)^t) for t = 0 to n",
+          "variables": {
+            "CF_t": "Cash flow at time t (negative for outflows)",
+            "IRR": "Internal rate of return (solved iteratively)",
+            "n": "Number of periods"
+          }
+        },
+        {
+          "name": "Net Present Value (NPV)",
+          "plain": "NPV = Σ(CF_t / (1+r)^t) for t = 1 to n",
+          "variables": {
+            "CF_t": "Cash flow at time t",
+            "r": "Discount rate",
+            "n": "Number of periods"
+          }
+        },
+        {
+          "name": "Geometric Mean Return",
+          "plain": "G = [(1+r₁)(1+r₂)...(1+rₙ)]^(1/n) - 1",
+          "variables": {
+            "G": "Geometric mean return",
+            "r₁...rₙ": "Individual period returns as decimals",
+            "n": "Number of periods"
+          }
+        },
+        {
+          "name": "Sharpe Ratio",
+          "plain": "S = (R̄ - Rf) / σ",
+          "variables": {
+            "S": "Sharpe ratio",
+            "R̄": "Mean portfolio return",
+            "Rf": "Risk-free rate",
+            "σ": "Standard deviation of returns"
+          }
+        }
+      ],
+      "designDecisions": [
+        {
+          "question": "Why use bisection method for IRR instead of Newton-Raphson?",
+          "answer": "Bisection is slower but more robust. Newton-Raphson can fail to converge for certain cash flow patterns. For financial tools where correctness trumps speed, bisection is the safer choice.",
+          "alternatives": [
+            "Newton-Raphson iteration",
+            "Secant method"
+          ]
+        },
+        {
+          "question": "Why filter out returns <= -100% in geometric mean?",
+          "answer": "A return of -100% or worse means you lost everything (or more). Mathematically, this creates a zero or negative product, making geometric mean undefined. We filter these as invalid inputs.",
+          "alternatives": [
+            "Return null for invalid inputs",
+            "Throw error"
+          ]
+        },
+        {
+          "question": "Why return null instead of throwing errors?",
+          "answer": "Financial calculations often receive user input that may be incomplete. Returning null allows the UI layer to handle missing data gracefully without try/catch blocks everywhere.",
+          "alternatives": [
+            "Throw exceptions",
+            "Return default values"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lifecycle-mdp",
+      "name": "Lifecycle MDP Optimizer",
+      "category": "engine",
+      "summary": "Dynamic programming (backward induction) for lifecycle allocation optimization using Bellman equations and progressive 3-tier solving",
+      "complexity": "advanced",
+      "researchClaims": [
+        "LIFECYCLE_INVESTING",
+        "MONTE_CARLO_METHODOLOGY"
+      ],
+      "sourceFiles": [
+        {
+          "path": "src/app/open-source/lifecycle/lifecycle-types.ts",
+          "lastUpdated": "2025-12-28",
+          "purpose": "Core type definitions for lifecycle MDP framework",
+          "keyFunctions": [
+            "LifecycleState",
+            "AllocationContext",
+            "MDPConfig"
+          ]
+        },
+        {
+          "path": "src/app/open-source/lifecycle/grids.ts",
+          "lastUpdated": "2025-12-28",
+          "purpose": "State space discretization utilities",
+          "keyFunctions": [
+            "createWealthGrid",
+            "createHCGrid",
+            "bilinearInterp"
+          ]
+        },
+        {
+          "path": "src/app/open-source/lifecycle/mdp-solver.ts",
+          "lastUpdated": "2025-12-28",
+          "purpose": "Core MDP backward induction algorithm",
+          "keyFunctions": [
+            "solveMDP",
+            "bellmanBackup",
+            "computeHeuristicAllocation"
+          ]
+        },
+        {
+          "path": "src/app/open-source/lifecycle/strategies/allocation-strategy.ts",
+          "lastUpdated": "2025-12-28",
+          "purpose": "Pluggable allocation strategy interface and registry"
+        }
+      ],
+      "usedByTools": [
+        "allocation-explorer",
+        "lifecycle-allocation-optimizer"
+      ],
+      "dependsOn": [
+        "simulation-engine",
+        "random"
+      ],
+      "steps": [
+        {
+          "id": 1,
+          "title": "Discretize State Space",
+          "description": "Create log-spaced wealth grid and linear human capital grid. Log spacing ensures proportional accuracy across wealth levels - 1% error at $100K is same as 1% error at $1M.",
+          "codeReference": "grids.ts:createWealthGrid",
+          "example": {
+            "before": "Need 30 grid points from $1K to $10M",
+            "action": "Log-space: exp(linspace(log(1K), log(10M), 30))",
+            "after": "Grid: $1K, $1.6K, $2.5K, ... $10M (log-spaced)"
+          }
+        },
+        {
+          "id": 2,
+          "title": "Initialize Terminal Value",
+          "description": "At retirement, value equals log utility of terminal wealth. V_T(W) = log(W). This aligns with Kelly criterion for maximizing geometric growth.",
+          "codeReference": "mdp-solver.ts:terminalValue",
+          "example": {
+            "before": "Terminal wealth W = $1,000,000",
+            "action": "V_T = log(1,000,000) = 13.82",
+            "after": "Terminal value: 13.82"
+          }
+        },
+        {
+          "id": 3,
+          "title": "Backward Induction",
+          "description": "For each time period from T-1 down to 0, solve Bellman equation: V_t(W,H) = max_α E[V_{t+1}(W',H')]. This finds optimal allocation for every possible state.",
+          "codeReference": "mdp-solver.ts:bellmanBackup",
+          "example": {
+            "before": "Year T-1: Wealth $500K, HC $200K",
+            "action": "For each α in [0, 3.0]:\n  For each deck card:\n    W' = transitionWealth(W, α, card)\n  Compute expected V_{t+1}\nPick α* that maximizes expected value",
+            "after": "Optimal allocation: 85% equity"
+          }
+        },
+        {
+          "id": 4,
+          "title": "Progressive Solving",
+          "description": "Tier 1 (heuristic) shows in ~10ms, Tier 2 (coarse MDP) refines in ~200ms, Tier 3 (full MDP in Web Worker) provides optimal in ~2s.",
+          "codeReference": "mdp-solver.ts:solveCoarseMDP",
+          "example": {
+            "before": "User changes input",
+            "action": "Immediately show heuristic → Replace with coarse MDP → Final update from worker",
+            "after": "Progressive refinement: 'Quick estimate' → 'Computing...' → 'Optimal'"
+          }
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Bellman Equation",
+          "plain": "V_t(W,H) = max_α E[V_{t+1}(W',H')]",
+          "variables": {
+            "V_t": "Value function at time t",
+            "W": "Current wealth",
+            "H": "Current human capital",
+            "α": "Allocation (equity fraction)",
+            "W'": "Next period wealth after transition"
+          }
+        },
+        {
+          "name": "Wealth Transition",
+          "plain": "W' = W × (1 + r_portfolio) + cashFlow",
+          "variables": {
+            "W": "Current wealth",
+            "r_portfolio": "α × r_equity + (1-α) × r_bond",
+            "cashFlow": "User's net savings for period"
+          }
+        }
+      ],
+      "designDecisions": [
+        {
+          "question": "Why use backward induction instead of Monte Carlo methods?",
+          "answer": "We have a KNOWN model (historical deck + transition dynamics), so Dynamic Programming is optimal. Monte Carlo is for unknown dynamics. DP finds the globally optimal policy.",
+          "alternatives": [
+            "Monte Carlo control",
+            "TD learning",
+            "Policy gradient"
+          ]
+        },
+        {
+          "question": "Why 3-tier progressive solving?",
+          "answer": "Full MDP takes ~2s which feels slow. Progressive solving shows instant feedback (Tier 1), quick refinement (Tier 2), then optimal (Tier 3). User sees value immediately while optimization runs.",
+          "alternatives": [
+            "Wait for full solve",
+            "Show loading spinner"
+          ]
+        },
+        {
+          "question": "Why log-spaced wealth grid?",
+          "answer": "Proportional accuracy matters for wealth. 1% error at $100K has same significance as 1% at $1M. Log spacing achieves uniform relative error across the grid.",
+          "alternatives": [
+            "Linear grid (poor resolution at low wealth)",
+            "Chebyshev nodes"
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "David Silver",
+          "year": 2015,
+          "title": "Reinforcement Learning Lectures (Lecture 3: Dynamic Programming)",
+          "journal": "UCL Course",
+          "note": "Foundation for MDP backward induction"
+        },
+        {
+          "authors": "Rust, J.",
+          "year": 1996,
+          "title": "Numerical Dynamic Programming in Economics",
+          "journal": "Handbook of Computational Economics",
+          "note": "Numerical methods for DP in economics"
+        }
+      ]
+    }
+  ]
+}

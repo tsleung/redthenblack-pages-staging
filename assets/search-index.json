@@ -1,0 +1,1246 @@
+[
+  {
+    "id": "quick-offer",
+    "type": "tool",
+    "name": "Quick Offer Calculator",
+    "description": "Which job offer pays more over time? Get an answer in 30 seconds.",
+    "keywords": [
+      "job offer",
+      "compensation",
+      "quick",
+      "comparison"
+    ],
+    "route": "/quick/offer-calculator",
+    "icon": "compare_arrows",
+    "metadata": {
+      "category": "quick",
+      "complexityLevel": "quick-start",
+      "focusArea": "career",
+      "lifeStage": "early"
+    }
+  },
+  {
+    "id": "wealth-target",
+    "type": "tool",
+    "name": "Wealth Target Calculator",
+    "description": "How can you get from $X to $Y in Z years? See if history supports your goal.",
+    "keywords": [
+      "wealth",
+      "investing",
+      "goals",
+      "historical",
+      "quick"
+    ],
+    "route": "/quick/wealth-target",
+    "icon": "flag",
+    "metadata": {
+      "category": "quick",
+      "complexityLevel": "quick-start",
+      "focusArea": "investment",
+      "lifeStage": "all"
+    }
+  },
+  {
+    "id": "financial-runway",
+    "type": "tool",
+    "name": "Financial Runway",
+    "description": "How long can you cover expenses with what you have?",
+    "keywords": [
+      "runway",
+      "savings",
+      "emergency",
+      "quick"
+    ],
+    "route": "/quick/runway",
+    "icon": "hourglass_empty",
+    "metadata": {
+      "category": "quick",
+      "complexityLevel": "quick-start",
+      "focusArea": "risk",
+      "lifeStage": "all"
+    }
+  },
+  {
+    "id": "rsu-concentration",
+    "type": "tool",
+    "name": "RSU Concentration Check",
+    "description": "What percentage of your wealth is in one company's stock?",
+    "keywords": [
+      "rsu",
+      "concentration",
+      "stock",
+      "portfolio",
+      "quick"
+    ],
+    "route": "/quick/rsu-check",
+    "icon": "pie_chart",
+    "metadata": {
+      "category": "quick",
+      "complexityLevel": "quick-start",
+      "focusArea": "risk",
+      "lifeStage": "early"
+    }
+  },
+  {
+    "id": "parent-income",
+    "type": "tool",
+    "name": "One Income Check",
+    "description": "Can your household make it work on one income?",
+    "keywords": [
+      "income",
+      "family",
+      "parenting",
+      "quick"
+    ],
+    "route": "/quick/one-income-check",
+    "icon": "family_restroom",
+    "metadata": {
+      "category": "quick",
+      "complexityLevel": "quick-start",
+      "focusArea": "career",
+      "lifeStage": "mid"
+    }
+  },
+  {
+    "id": "career-switch",
+    "type": "tool",
+    "name": "Career Switch Calculator",
+    "description": "What's the financial cost (or gain) of switching careers?",
+    "keywords": [
+      "career",
+      "switch",
+      "compensation",
+      "quick"
+    ],
+    "route": "/quick/career-switch",
+    "icon": "swap_horiz",
+    "metadata": {
+      "category": "quick",
+      "complexityLevel": "quick-start",
+      "focusArea": "career",
+      "lifeStage": "early"
+    }
+  },
+  {
+    "id": "prepay-vs-invest",
+    "type": "tool",
+    "name": "Prepay vs Invest",
+    "description": "Should you pay down debt or invest the extra money?",
+    "keywords": [
+      "debt",
+      "investing",
+      "prepay",
+      "quick"
+    ],
+    "route": "/quick/prepay-or-invest",
+    "icon": "account_balance",
+    "metadata": {
+      "category": "quick",
+      "complexityLevel": "quick-start",
+      "focusArea": "debt",
+      "lifeStage": "mid"
+    }
+  },
+  {
+    "id": "refinance-check",
+    "type": "tool",
+    "name": "Refinance Check",
+    "description": "Is refinancing your mortgage worth the closing costs?",
+    "keywords": [
+      "refinance",
+      "mortgage",
+      "interest",
+      "quick"
+    ],
+    "route": "/quick/refinance-check",
+    "icon": "home",
+    "metadata": {
+      "category": "quick",
+      "complexityLevel": "quick-start",
+      "focusArea": "debt",
+      "lifeStage": "mid"
+    }
+  },
+  {
+    "id": "raise-impact",
+    "type": "tool",
+    "name": "Raise Impact",
+    "description": "What's your raise actually worth after taxes?",
+    "keywords": [
+      "raise",
+      "salary",
+      "taxes",
+      "quick"
+    ],
+    "route": "/quick/raise-impact",
+    "icon": "trending_up",
+    "metadata": {
+      "category": "quick",
+      "complexityLevel": "quick-start",
+      "focusArea": "career",
+      "lifeStage": "early"
+    }
+  },
+  {
+    "id": "cost-of-waiting",
+    "type": "tool",
+    "name": "Cost of Waiting",
+    "description": "How much does delaying saving/investing cost you?",
+    "keywords": [
+      "investing",
+      "compounding",
+      "delay",
+      "quick"
+    ],
+    "route": "/quick/cost-of-waiting",
+    "icon": "schedule",
+    "metadata": {
+      "category": "quick",
+      "complexityLevel": "quick-start",
+      "focusArea": "investment",
+      "lifeStage": "all"
+    }
+  },
+  {
+    "id": "savings-rate-impact",
+    "type": "tool",
+    "name": "Savings Rate Impact",
+    "description": "What difference does saving 5% more make?",
+    "keywords": [
+      "savings",
+      "rate",
+      "compounding",
+      "quick"
+    ],
+    "route": "/quick/savings-rate",
+    "icon": "savings",
+    "metadata": {
+      "category": "quick",
+      "complexityLevel": "quick-start",
+      "focusArea": "investment",
+      "lifeStage": "all"
+    }
+  },
+  {
+    "id": "time-diversification-simulator",
+    "type": "tool",
+    "name": "Time Diversification Simulator",
+    "description": "Monte Carlo engine for modeling and stress-testing long-term investment strategies.",
+    "keywords": [
+      "investing",
+      "monte carlo",
+      "retirement",
+      "simulation"
+    ],
+    "route": "/time-diversification-simulator",
+    "icon": "timeline",
+    "metadata": {
+      "category": "simulation",
+      "complexityLevel": "expert",
+      "focusArea": "investment",
+      "lifeStage": "mid"
+    }
+  },
+  {
+    "id": "crisis-resilience-simulator",
+    "type": "tool",
+    "name": "Crisis Resilience Simulator",
+    "description": "Quantify the safety net required to survive a personalized financial crisis.",
+    "keywords": [
+      "risk",
+      "emergency fund",
+      "crisis",
+      "simulation"
+    ],
+    "route": "/crisis-resilience-simulator",
+    "icon": "shield",
+    "metadata": {
+      "category": "simulation",
+      "complexityLevel": "expert",
+      "focusArea": "risk",
+      "lifeStage": "all"
+    }
+  },
+  {
+    "id": "retirement-number-calculator",
+    "type": "tool",
+    "name": "Retirement Number Calculator",
+    "description": "Calculate how much you need to retire using Monte Carlo simulation.",
+    "keywords": [
+      "retirement",
+      "401k",
+      "fire",
+      "monte carlo",
+      "simulation"
+    ],
+    "route": "/retirement-number-calculator",
+    "icon": "beach_access",
+    "metadata": {
+      "category": "simulation",
+      "complexityLevel": "expert",
+      "focusArea": "retirement",
+      "lifeStage": "late"
+    }
+  },
+  {
+    "id": "job-offer-comparison",
+    "type": "tool",
+    "name": "Job Offer Comparison",
+    "description": "Deep quantitative analysis of competing career opportunities with location-aware modeling.",
+    "keywords": [
+      "career",
+      "job offer",
+      "compensation",
+      "location",
+      "decision"
+    ],
+    "route": "/job-offer-comparison",
+    "icon": "work",
+    "metadata": {
+      "category": "decision",
+      "complexityLevel": "advanced",
+      "focusArea": "career",
+      "lifeStage": "early"
+    }
+  },
+  {
+    "id": "real-estate-scenario-analyzer",
+    "type": "tool",
+    "name": "Real Estate Scenario Analyzer",
+    "description": "Compare financial outcomes of different real estate decisions.",
+    "keywords": [
+      "real estate",
+      "housing",
+      "renting",
+      "selling",
+      "decision"
+    ],
+    "route": "/real-estate-scenario",
+    "icon": "apartment",
+    "metadata": {
+      "category": "decision",
+      "complexityLevel": "advanced",
+      "focusArea": "housing",
+      "lifeStage": "mid"
+    }
+  },
+  {
+    "id": "mortgage-decision-modeler",
+    "type": "tool",
+    "name": "Mortgage Decision Modeler",
+    "description": "Comprehensive rent vs. buy analysis for one of life's biggest financial decisions.",
+    "keywords": [
+      "mortgage",
+      "rent vs buy",
+      "housing",
+      "decision"
+    ],
+    "route": "/mortgage-decision-modeler",
+    "icon": "house",
+    "metadata": {
+      "category": "decision",
+      "complexityLevel": "advanced",
+      "focusArea": "housing",
+      "lifeStage": "mid"
+    }
+  },
+  {
+    "id": "loan-amortization-calculator",
+    "type": "tool",
+    "name": "Loan Amortization Calculator",
+    "description": "Visualize loan payments and the impact of extra payments over time.",
+    "keywords": [
+      "debt",
+      "mortgage",
+      "loan",
+      "amortization",
+      "decision"
+    ],
+    "route": "/loan-amortization-calculator",
+    "icon": "payment",
+    "metadata": {
+      "category": "decision",
+      "complexityLevel": "quick-start",
+      "focusArea": "debt",
+      "lifeStage": "mid"
+    }
+  },
+  {
+    "id": "personal-dashboard",
+    "type": "tool",
+    "name": "Personal Dashboard",
+    "description": "Your financial command center. Net worth, scenarios, and what needs attention.",
+    "keywords": [
+      "dashboard",
+      "overview",
+      "net worth",
+      "planning"
+    ],
+    "route": "/dashboard",
+    "icon": "dashboard",
+    "metadata": {
+      "category": "framework",
+      "complexityLevel": "advanced",
+      "focusArea": "multi",
+      "lifeStage": "all"
+    }
+  },
+  {
+    "id": "balance-sheet",
+    "type": "tool",
+    "name": "Balance Sheet",
+    "description": "Enter your complete financial picture: assets, liabilities, income, and expenses.",
+    "keywords": [
+      "balance sheet",
+      "assets",
+      "liabilities",
+      "net worth"
+    ],
+    "route": "/balance-sheet",
+    "icon": "account_balance_wallet",
+    "metadata": {
+      "category": "framework",
+      "complexityLevel": "quick-start",
+      "focusArea": "multi",
+      "lifeStage": "all"
+    }
+  },
+  {
+    "id": "decision-tree",
+    "type": "tool",
+    "name": "Decision Tree",
+    "description": "Model branching life paths and compare alternative futures.",
+    "keywords": [
+      "decisions",
+      "scenarios",
+      "branching",
+      "comparison"
+    ],
+    "route": "/decisions",
+    "icon": "account_tree",
+    "metadata": {
+      "category": "framework",
+      "complexityLevel": "advanced",
+      "focusArea": "multi",
+      "lifeStage": "all"
+    }
+  },
+  {
+    "id": "personal-decision-modeler",
+    "type": "tool",
+    "name": "Personal Decision Modeler",
+    "description": "Use natural language to describe your financial life and generate a structured plan.",
+    "keywords": [
+      "planning",
+      "llm",
+      "ai",
+      "cash flow"
+    ],
+    "route": "/personal-decision-modeler",
+    "icon": "psychology",
+    "metadata": {
+      "category": "framework",
+      "complexityLevel": "advanced",
+      "focusArea": "multi",
+      "lifeStage": "all"
+    }
+  },
+  {
+    "id": "data-deck-builder",
+    "type": "tool",
+    "name": "Data Deck Builder",
+    "description": "Generate historical financial datasets using AI for custom scenario modeling.",
+    "keywords": [
+      "data",
+      "llm",
+      "historical",
+      "market returns"
+    ],
+    "route": "/data-deck-builder",
+    "icon": "storage",
+    "metadata": {
+      "category": "data",
+      "complexityLevel": "advanced",
+      "focusArea": "investment",
+      "lifeStage": "all"
+    }
+  },
+  {
+    "id": "scenario-analysis",
+    "type": "tool",
+    "name": "Scenario Analysis",
+    "description": "Stress-test your financial plans against historical and hypothetical scenarios.",
+    "keywords": [
+      "stress test",
+      "scenario",
+      "analysis",
+      "monte carlo"
+    ],
+    "route": "/scenario-analysis",
+    "icon": "analytics",
+    "metadata": {
+      "category": "data",
+      "complexityLevel": "advanced",
+      "focusArea": "multi",
+      "lifeStage": "all"
+    }
+  },
+  {
+    "id": "kelly-allocation-optimizer",
+    "type": "tool",
+    "name": "Kelly Allocation Optimizer",
+    "description": "Model optimal equity allocation using Kelly criterion with historical bootstrap simulation.",
+    "keywords": [
+      "kelly criterion",
+      "allocation",
+      "position sizing",
+      "monte carlo",
+      "simulation"
+    ],
+    "route": "/kelly-allocation-optimizer",
+    "icon": "casino",
+    "metadata": {
+      "category": "simulation",
+      "complexityLevel": "advanced",
+      "focusArea": "risk",
+      "lifeStage": "early"
+    }
+  },
+  {
+    "id": "runway-planner",
+    "type": "tool",
+    "name": "Runway Planner",
+    "description": "How long will your money last after you stop working? Monte Carlo simulation with life events.",
+    "keywords": [
+      "retirement",
+      "runway",
+      "monte carlo",
+      "decumulation",
+      "simulation"
+    ],
+    "route": "/runway-planner",
+    "icon": "flight_takeoff",
+    "metadata": {
+      "category": "simulation",
+      "complexityLevel": "advanced",
+      "focusArea": "retirement",
+      "lifeStage": "mid"
+    }
+  },
+  {
+    "id": "lifecycle-allocation-explorer",
+    "type": "tool",
+    "name": "Lifecycle Allocation Explorer",
+    "description": "Compare how different mathematical models (MDP, Kelly, Goals-Based) suggest allocating equity over your lifecycle.",
+    "keywords": [
+      "allocation",
+      "lifecycle",
+      "glidepath",
+      "mdp",
+      "kelly",
+      "human capital",
+      "simulation"
+    ],
+    "route": "/lifecycle-allocation-explorer",
+    "icon": "show_chart",
+    "metadata": {
+      "category": "simulation",
+      "complexityLevel": "advanced",
+      "focusArea": "investment",
+      "lifeStage": "all"
+    }
+  },
+  {
+    "id": "prob-job-decision",
+    "type": "problem",
+    "name": "Which job should I take?",
+    "description": "Which job should I take?",
+    "keywords": [
+      "faq",
+      "question",
+      "help"
+    ],
+    "route": "/start",
+    "icon": "help_outline",
+    "metadata": {
+      "entryContent": "Job Offer Comparison",
+      "learnSubType": "help"
+    }
+  },
+  {
+    "id": "prob-retirement",
+    "type": "problem",
+    "name": "When can I retire?",
+    "description": "When can I retire?",
+    "keywords": [
+      "faq",
+      "question",
+      "help"
+    ],
+    "route": "/start",
+    "icon": "help_outline",
+    "metadata": {
+      "entryContent": "Lifecycle Simulator",
+      "learnSubType": "help"
+    }
+  },
+  {
+    "id": "prob-crisis-prep",
+    "type": "problem",
+    "name": "How do I protect against a downturn?",
+    "description": "How do I protect against a downturn?",
+    "keywords": [
+      "faq",
+      "question",
+      "help"
+    ],
+    "route": "/start",
+    "icon": "help_outline",
+    "metadata": {
+      "entryContent": "Crisis Resilience",
+      "learnSubType": "help"
+    }
+  },
+  {
+    "id": "prob-rent-vs-buy",
+    "type": "problem",
+    "name": "Should I buy a house?",
+    "description": "Should I buy a house?",
+    "keywords": [
+      "faq",
+      "question",
+      "help"
+    ],
+    "route": "/start",
+    "icon": "help_outline",
+    "metadata": {
+      "entryContent": "Mortgage Decision Modeler",
+      "learnSubType": "help"
+    }
+  },
+  {
+    "id": "prob-debt-payoff",
+    "type": "problem",
+    "name": "Should I prepay my loan?",
+    "description": "Should I prepay my loan?",
+    "keywords": [
+      "faq",
+      "question",
+      "help"
+    ],
+    "route": "/start",
+    "icon": "help_outline",
+    "metadata": {
+      "entryContent": "Loan Amortization",
+      "learnSubType": "help"
+    }
+  },
+  {
+    "id": "prob-equity-risk",
+    "type": "problem",
+    "name": "Is my equity comp making me too risky?",
+    "description": "Is my equity comp making me too risky?",
+    "keywords": [
+      "faq",
+      "question",
+      "help"
+    ],
+    "route": "/start",
+    "icon": "help_outline",
+    "metadata": {
+      "entryContent": "\"Hidden Millionaire\" article",
+      "learnSubType": "help"
+    }
+  },
+  {
+    "id": "prob-allocation",
+    "type": "problem",
+    "name": "How should I invest at my age?",
+    "description": "How should I invest at my age?",
+    "keywords": [
+      "faq",
+      "question",
+      "help"
+    ],
+    "route": "/start",
+    "icon": "help_outline",
+    "metadata": {
+      "entryContent": "Lifecycle Simulator",
+      "learnSubType": "help"
+    }
+  },
+  {
+    "id": "prob-savings-target",
+    "type": "problem",
+    "name": "How much do I need to save?",
+    "description": "How much do I need to save?",
+    "keywords": [
+      "faq",
+      "question",
+      "help"
+    ],
+    "route": "/start",
+    "icon": "help_outline",
+    "metadata": {
+      "entryContent": "Retirement Number Calculator",
+      "learnSubType": "help"
+    }
+  },
+  {
+    "id": "human-capital",
+    "type": "concept",
+    "name": "Human Capital",
+    "description": "Learn about Human Capital",
+    "keywords": [
+      "concept",
+      "learn",
+      "Light Clarity"
+    ],
+    "route": "/learn/concepts/human-capital",
+    "icon": "school",
+    "metadata": {
+      "taxonomy": "Light Clarity",
+      "learnSubType": "concepts"
+    }
+  },
+  {
+    "id": "sequence-risk",
+    "type": "concept",
+    "name": "Sequence of Returns Risk",
+    "description": "Learn about Sequence of Returns Risk",
+    "keywords": [
+      "concept",
+      "learn",
+      "Light Clarity"
+    ],
+    "route": "/learn/concepts/sequence-risk",
+    "icon": "school",
+    "metadata": {
+      "taxonomy": "Light Clarity",
+      "learnSubType": "concepts"
+    }
+  },
+  {
+    "id": "monte-carlo",
+    "type": "concept",
+    "name": "Monte Carlo Simulation",
+    "description": "Learn about Monte Carlo Simulation",
+    "keywords": [
+      "concept",
+      "learn",
+      "Light Clarity"
+    ],
+    "route": "/learn/concepts/monte-carlo",
+    "icon": "school",
+    "metadata": {
+      "taxonomy": "Light Clarity",
+      "learnSubType": "concepts"
+    }
+  },
+  {
+    "id": "sensitivity-analysis",
+    "type": "concept",
+    "name": "Sensitivity Analysis",
+    "description": "Learn about Sensitivity Analysis",
+    "keywords": [
+      "concept",
+      "learn",
+      "Light Clarity"
+    ],
+    "route": "/learn/concepts/sensitivity-analysis",
+    "icon": "school",
+    "metadata": {
+      "taxonomy": "Light Clarity",
+      "learnSubType": "concepts"
+    }
+  },
+  {
+    "id": "time-diversification",
+    "type": "concept",
+    "name": "Time Diversification",
+    "description": "Learn about Time Diversification",
+    "keywords": [
+      "concept",
+      "learn",
+      "Light Clarity"
+    ],
+    "route": "/learn/concepts/time-diversification",
+    "icon": "school",
+    "metadata": {
+      "taxonomy": "Light Clarity",
+      "learnSubType": "concepts"
+    }
+  },
+  {
+    "id": "article-concentrated-positions",
+    "type": "article",
+    "name": "When Your Portfolio Is One Bet",
+    "description": "---",
+    "keywords": [
+      "article",
+      "learn",
+      "education",
+      "concentrated",
+      "positions",
+      "retirement",
+      "investing",
+      "portfolio",
+      "risk",
+      "return",
+      "sequence",
+      "allocation",
+      "diversification",
+      "equity",
+      "stock",
+      "concentration"
+    ],
+    "route": "/learn/articles/concentrated-positions",
+    "icon": "article",
+    "metadata": {
+      "learnSubType": "articles"
+    }
+  },
+  {
+    "id": "article-loan-amortization",
+    "type": "article",
+    "name": "Why Your Early Payments Are Mostly Interest",
+    "description": "---",
+    "keywords": [
+      "article",
+      "learn",
+      "education",
+      "loan",
+      "amortization",
+      "retirement",
+      "investing",
+      "portfolio",
+      "risk",
+      "return",
+      "mortgage",
+      "debt",
+      "equity"
+    ],
+    "route": "/learn/articles/loan-amortization",
+    "icon": "article",
+    "metadata": {
+      "learnSubType": "articles"
+    }
+  },
+  {
+    "id": "article-monte-carlo",
+    "type": "article",
+    "name": "Decisions Under Uncertainty: Why We Simulate",
+    "description": "---",
+    "keywords": [
+      "article",
+      "learn",
+      "education",
+      "monte",
+      "carlo",
+      "retirement",
+      "portfolio",
+      "risk",
+      "return",
+      "monte carlo",
+      "simulation",
+      "sequence",
+      "allocation",
+      "diversification",
+      "sensitivity",
+      "robustness"
+    ],
+    "route": "/learn/articles/monte-carlo",
+    "icon": "article",
+    "metadata": {
+      "learnSubType": "articles"
+    }
+  },
+  {
+    "id": "article-opportunity-cost",
+    "type": "article",
+    "name": "The Price of Every Alternative Foregone",
+    "description": "---",
+    "keywords": [
+      "article",
+      "learn",
+      "education",
+      "opportunity",
+      "cost",
+      "investing",
+      "portfolio",
+      "risk",
+      "return",
+      "allocation",
+      "mortgage",
+      "loan",
+      "debt",
+      "equity",
+      "sensitivity"
+    ],
+    "route": "/learn/articles/opportunity-cost",
+    "icon": "article",
+    "metadata": {
+      "learnSubType": "articles"
+    }
+  },
+  {
+    "id": "article-optimal-bet-sizing",
+    "type": "article",
+    "name": "How Much Should You Bet? The Mathematics of Optimal Position Sizing",
+    "description": "Related concepts in the RtB content library:",
+    "keywords": [
+      "article",
+      "learn",
+      "education",
+      "optimal",
+      "bet",
+      "sizing",
+      "investing",
+      "portfolio",
+      "risk",
+      "return",
+      "sequence",
+      "allocation",
+      "diversification",
+      "kelly",
+      "criterion",
+      "equity",
+      "stock",
+      "sensitivity",
+      "robustness"
+    ],
+    "route": "/learn/articles/optimal-bet-sizing",
+    "icon": "article",
+    "metadata": {
+      "learnSubType": "articles"
+    }
+  },
+  {
+    "id": "article-our-methodology",
+    "type": "article",
+    "name": "How RtB Works: The Methodology Behind Your Simulations",
+    "description": "---",
+    "keywords": [
+      "article",
+      "learn",
+      "education",
+      "our",
+      "methodology",
+      "retirement",
+      "portfolio",
+      "return",
+      "monte carlo",
+      "simulation",
+      "allocation",
+      "kelly",
+      "criterion",
+      "equity",
+      "stock",
+      "sensitivity",
+      "robustness"
+    ],
+    "route": "/learn/articles/our-methodology",
+    "icon": "article",
+    "metadata": {
+      "learnSubType": "articles"
+    }
+  },
+  {
+    "id": "article-retirement-planning",
+    "type": "article",
+    "name": "Your Retirement Number Is A Range, Not A Target",
+    "description": "---",
+    "keywords": [
+      "article",
+      "learn",
+      "education",
+      "retirement",
+      "planning",
+      "investing",
+      "portfolio",
+      "risk",
+      "return",
+      "monte carlo",
+      "simulation",
+      "sequence",
+      "withdrawal",
+      "allocation",
+      "robustness"
+    ],
+    "route": "/learn/articles/retirement-planning",
+    "icon": "article",
+    "metadata": {
+      "learnSubType": "articles"
+    }
+  },
+  {
+    "id": "article-robustness-analysis",
+    "type": "article",
+    "name": "A Good Plan Works Across Many Futures",
+    "description": "---",
+    "keywords": [
+      "article",
+      "learn",
+      "education",
+      "robustness",
+      "analysis",
+      "retirement",
+      "investing",
+      "portfolio",
+      "risk",
+      "return",
+      "monte carlo",
+      "simulation",
+      "sequence",
+      "withdrawal",
+      "allocation",
+      "diversification",
+      "equity",
+      "stock",
+      "sensitivity"
+    ],
+    "route": "/learn/articles/robustness-analysis",
+    "icon": "article",
+    "metadata": {
+      "learnSubType": "articles"
+    }
+  },
+  {
+    "id": "article-sensitivity-analysis",
+    "type": "article",
+    "name": "Which Assumptions Actually Matter?",
+    "description": "---",
+    "keywords": [
+      "article",
+      "learn",
+      "education",
+      "sensitivity",
+      "analysis",
+      "retirement",
+      "investing",
+      "return",
+      "monte carlo",
+      "simulation",
+      "allocation",
+      "equity",
+      "robustness"
+    ],
+    "route": "/learn/articles/sensitivity-analysis",
+    "icon": "article",
+    "metadata": {
+      "learnSubType": "articles"
+    }
+  },
+  {
+    "id": "article-sequence-risk",
+    "type": "article",
+    "name": "Why Order Matters: Sequence of Returns Risk",
+    "description": "---",
+    "keywords": [
+      "article",
+      "learn",
+      "education",
+      "sequence",
+      "risk",
+      "retirement",
+      "portfolio",
+      "return",
+      "monte carlo",
+      "simulation",
+      "withdrawal",
+      "allocation",
+      "diversification",
+      "stock"
+    ],
+    "route": "/learn/articles/sequence-risk",
+    "icon": "article",
+    "metadata": {
+      "learnSubType": "articles"
+    }
+  },
+  {
+    "id": "article-time-diversification",
+    "type": "article",
+    "name": "Why Your 60/40 Portfolio Is Actually 99/1",
+    "description": "---",
+    "keywords": [
+      "article",
+      "learn",
+      "education",
+      "time",
+      "diversification",
+      "retirement",
+      "investing",
+      "portfolio",
+      "risk",
+      "return",
+      "monte carlo",
+      "simulation",
+      "sequence",
+      "allocation",
+      "equity",
+      "stock"
+    ],
+    "route": "/learn/articles/time-diversification",
+    "icon": "article",
+    "metadata": {
+      "learnSubType": "articles"
+    }
+  },
+  {
+    "id": "archetype-first-gen-graduate",
+    "type": "archetype",
+    "name": "Alex Chen - The First-Gen Graduate",
+    "description": "First in family to graduate college. Landed a solid software engineering job but carrying $35K in student loans. Wants to \"do the right thing\" financially but unsure whether to pay off debt aggressively or start investing.",
+    "keywords": [
+      "archetype",
+      "persona",
+      "example",
+      "new-grad",
+      "student-debt",
+      "first-job",
+      "software-engineering",
+      "mcol"
+    ],
+    "route": "/archetypes/first-gen-graduate",
+    "icon": "person",
+    "metadata": {
+      "lifeStage": "recent-graduate",
+      "learnSubType": "archetypes"
+    }
+  },
+  {
+    "id": "archetype-startup-vs-bigtech",
+    "type": "archetype",
+    "name": "Sam Rivera - The Crossroads Decision",
+    "description": "Just graduated from a top CS program with two offers: a Series B startup offering 1.5% equity with $110K base, or a FAANG company offering $185K total compensation. Excited about the startup mission but worried about the financial risk.",
+    "keywords": [
+      "archetype",
+      "persona",
+      "example",
+      "new-grad",
+      "first-job",
+      "equity",
+      "startup",
+      "faang",
+      "hcol"
+    ],
+    "route": "/archetypes/startup-vs-bigtech",
+    "icon": "person",
+    "metadata": {
+      "lifeStage": "recent-graduate",
+      "learnSubType": "archetypes"
+    }
+  },
+  {
+    "id": "archetype-early-accumulator",
+    "type": "archetype",
+    "name": "Morgan Lee - The Steady Builder",
+    "description": "Three years into a product management career with growing income. Paid off student loans last year and now wondering how to optimize savings: max out 401k? Build taxable brokerage? Save for house down payment?",
+    "keywords": [
+      "archetype",
+      "persona",
+      "example",
+      "early-career",
+      "saving",
+      "investing",
+      "no-debt",
+      "wealth-building"
+    ],
+    "route": "/archetypes/early-accumulator",
+    "icon": "person",
+    "metadata": {
+      "lifeStage": "early-career",
+      "learnSubType": "archetypes"
+    }
+  },
+  {
+    "id": "archetype-career-switcher",
+    "type": "archetype",
+    "name": "Jordan Park - The Calculated Leap",
+    "description": "Ten years in management consulting, now exploring a move to tech product management. Has solid savings but worried about the opportunity cost of starting over. Needs to quantify whether the short-term salary cut pays off long-term.",
+    "keywords": [
+      "archetype",
+      "persona",
+      "example",
+      "mid-career",
+      "career-change",
+      "opportunity-cost",
+      "consulting",
+      "tech",
+      "mcol"
+    ],
+    "route": "/archetypes/career-switcher",
+    "icon": "person",
+    "metadata": {
+      "lifeStage": "mid-career",
+      "learnSubType": "archetypes"
+    }
+  },
+  {
+    "id": "archetype-financial-independence-aspirant",
+    "type": "archetype",
+    "name": "Casey Taylor - The FIRE Seeker",
+    "description": "Software engineer targeting financial independence by 45. Saving 50%+ of income and optimizing every financial decision. Wants to model different FIRE scenarios and understand sequence-of-returns risk.",
+    "keywords": [
+      "archetype",
+      "persona",
+      "example",
+      "fire",
+      "high-saver",
+      "early-retirement",
+      "software-engineer",
+      "lcol"
+    ],
+    "route": "/archetypes/financial-independence-aspirant",
+    "icon": "person",
+    "metadata": {
+      "lifeStage": "mid-career",
+      "learnSubType": "archetypes"
+    }
+  },
+  {
+    "id": "archetype-sandwich-generation",
+    "type": "archetype",
+    "name": "Pat Johnson - The Family Anchor",
+    "description": "Marketing VP with two kids in college and aging parents needing support. Peak earning years but peak expenses too. Trying to balance 529 contributions, parent care costs, and own retirement savings.",
+    "keywords": [
+      "archetype",
+      "persona",
+      "example",
+      "late-career",
+      "college-funding",
+      "eldercare",
+      "sandwich-generation",
+      "hcol"
+    ],
+    "route": "/archetypes/sandwich-generation",
+    "icon": "person",
+    "metadata": {
+      "lifeStage": "late-career",
+      "learnSubType": "archetypes"
+    }
+  },
+  {
+    "id": "archetype-approaching-retirement",
+    "type": "archetype",
+    "name": "Robin Garcia - The Final Stretch",
+    "description": "Civil engineer planning to retire at 65. Has accumulated significant savings but anxious about sequence-of-returns risk and healthcare costs. Wants to model different drawdown strategies and understand when to claim Social Security.",
+    "keywords": [
+      "archetype",
+      "persona",
+      "example",
+      "pre-retirement",
+      "drawdown",
+      "social-security",
+      "healthcare",
+      "sequence-risk"
+    ],
+    "route": "/archetypes/approaching-retirement",
+    "icon": "person",
+    "metadata": {
+      "lifeStage": "approaching-retirement",
+      "learnSubType": "archetypes"
+    }
+  }
+]

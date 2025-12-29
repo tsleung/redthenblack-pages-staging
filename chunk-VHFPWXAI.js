@@ -1,0 +1,1 @@
+function t(e){return{source:"wizard_estimate",confidence:.3,lastUpdated:new Date,note:e}}function n(e){return e>=.7?"Comprehensive":e>=.5?"Detailed":e>=.25?"Enhanced":"Foundation"}export{t as a,n as b};

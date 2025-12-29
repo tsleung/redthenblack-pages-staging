@@ -1,0 +1,1 @@
+import{e as r}from"./chunk-DDVW6CJE.js";import{c as t}from"./chunk-S7S4MM3C.js";var e=class o{routes=r;static \u0275fac=function(a){return new(a||o)};static \u0275prov=t({token:o,factory:o.\u0275fac,providedIn:"root"})};export{e as a};

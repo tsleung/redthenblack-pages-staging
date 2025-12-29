@@ -1,0 +1,937 @@
+{
+  "nodes": [
+    {
+      "id": "prob-job-decision",
+      "name": "\"Which job should I take?\"",
+      "type": "problem",
+      "status": "exists",
+      "description": "\"Which job should I take?\"",
+      "entryContent": "Job Offer Comparison",
+      "journeyEnd": "Lifecycle Simulator"
+    },
+    {
+      "id": "prob-retirement",
+      "name": "\"When can I retire?\"",
+      "type": "problem",
+      "status": "exists",
+      "description": "\"When can I retire?\"",
+      "entryContent": "Lifecycle Simulator",
+      "journeyEnd": "Crisis Resilience"
+    },
+    {
+      "id": "prob-crisis-prep",
+      "name": "\"How do I protect against a downturn?\"",
+      "type": "problem",
+      "status": "exists",
+      "description": "\"How do I protect against a downturn?\"",
+      "entryContent": "Crisis Resilience",
+      "journeyEnd": "Scenario Analysis"
+    },
+    {
+      "id": "prob-rent-vs-buy",
+      "name": "\"Should I buy a house?\"",
+      "type": "problem",
+      "status": "exists",
+      "description": "\"Should I buy a house?\"",
+      "entryContent": "Mortgage Decision Modeler",
+      "journeyEnd": "Real Estate Scenario"
+    },
+    {
+      "id": "prob-debt-payoff",
+      "name": "\"Should I prepay my loan?\"",
+      "type": "problem",
+      "status": "exists",
+      "description": "\"Should I prepay my loan?\"",
+      "entryContent": "Loan Amortization",
+      "journeyEnd": "Lifecycle Simulator"
+    },
+    {
+      "id": "prob-equity-risk",
+      "name": "\"Is my equity comp making me too risky?\"",
+      "type": "problem",
+      "status": "exists",
+      "description": "\"Is my equity comp making me too risky?\"",
+      "entryContent": "\"Hidden Millionaire\" article",
+      "journeyEnd": "Lifecycle Simulator"
+    },
+    {
+      "id": "prob-allocation",
+      "name": "\"How should I invest at my age?\"",
+      "type": "problem",
+      "status": "exists",
+      "description": "\"How should I invest at my age?\"",
+      "entryContent": "Lifecycle Simulator",
+      "journeyEnd": "Crisis Resilience"
+    },
+    {
+      "id": "prob-savings-target",
+      "name": "\"How much do I need to save?\"",
+      "type": "problem",
+      "status": "exists",
+      "description": "\"How much do I need to save?\"",
+      "entryContent": "Retirement Number Calculator",
+      "journeyEnd": "Lifecycle Simulator"
+    },
+    {
+      "id": "human-capital",
+      "name": "Human Capital",
+      "type": "concept",
+      "taxonomy": "Light Clarity",
+      "status": "exists",
+      "prerequisites": [],
+      "brief": "human-capital.brief.md"
+    },
+    {
+      "id": "sequence-risk",
+      "name": "Sequence of Returns Risk",
+      "type": "concept",
+      "taxonomy": "Light Clarity",
+      "status": "exists",
+      "prerequisites": [],
+      "brief": "sequence-of-returns-risk.brief.md"
+    },
+    {
+      "id": "monte-carlo",
+      "name": "Monte Carlo Simulation",
+      "type": "concept",
+      "taxonomy": "Light Clarity",
+      "status": "exists",
+      "prerequisites": [],
+      "brief": "monte-carlo-foundations.brief.md"
+    },
+    {
+      "id": "sensitivity-analysis",
+      "name": "Sensitivity Analysis",
+      "type": "concept",
+      "taxonomy": "Light Clarity",
+      "status": "exists",
+      "prerequisites": [
+        "monte-carlo"
+      ],
+      "brief": "sensitivity-analysis.brief.md"
+    },
+    {
+      "id": "time-diversification",
+      "name": "Time Diversification",
+      "type": "concept",
+      "taxonomy": "Light Clarity",
+      "status": "exists",
+      "prerequisites": [
+        "human-capital"
+      ],
+      "brief": "time-diversification.brief.md"
+    },
+    {
+      "id": "optimal-bet-sizing",
+      "name": "Optimal Bet Sizing (Kelly)",
+      "type": "concept",
+      "taxonomy": "Light Clarity",
+      "status": "gap",
+      "prerequisites": [
+        "monte-carlo"
+      ],
+      "brief": "optimal-bet-sizing/"
+    },
+    {
+      "id": "robustness-analysis",
+      "name": "Robustness Analysis",
+      "type": "concept",
+      "taxonomy": "Light Clarity",
+      "status": "gap",
+      "prerequisites": [
+        "sensitivity-analysis"
+      ],
+      "brief": "robustness-analysis.brief.md"
+    },
+    {
+      "id": "amortization",
+      "name": "Loan Amortization",
+      "type": "concept",
+      "taxonomy": "Light Clarity",
+      "status": "partial",
+      "prerequisites": [],
+      "brief": "-"
+    },
+    {
+      "id": "opportunity-cost",
+      "name": "Opportunity Cost",
+      "type": "concept",
+      "taxonomy": "Light Clarity",
+      "status": "gap",
+      "prerequisites": [],
+      "brief": "-"
+    },
+    {
+      "id": "lifecycle-simulator",
+      "name": "Lifecycle Investing Simulator",
+      "type": "tool",
+      "category": "simulation",
+      "taxonomy": "Heavy Action",
+      "problemsSolved": [
+        "retirement",
+        "equity-risk",
+        "allocation"
+      ],
+      "requiresConcepts": [
+        "monte-carlo",
+        "human-capital",
+        "time-diversification"
+      ],
+      "status": "exists"
+    },
+    {
+      "id": "crisis-resilience",
+      "name": "Crisis Resilience Simulator",
+      "type": "tool",
+      "category": "simulation",
+      "taxonomy": "Heavy Action",
+      "problemsSolved": [
+        "crisis-prep"
+      ],
+      "requiresConcepts": [
+        "sequence-risk",
+        "monte-carlo"
+      ],
+      "status": "exists"
+    },
+    {
+      "id": "job-offer-comparison",
+      "name": "Job Offer Comparison",
+      "type": "tool",
+      "category": "planning",
+      "taxonomy": "Heavy Action",
+      "problemsSolved": [
+        "job-decision"
+      ],
+      "requiresConcepts": [
+        "human-capital"
+      ],
+      "status": "exists"
+    },
+    {
+      "id": "mortgage-modeler",
+      "name": "Mortgage Decision Modeler",
+      "type": "tool",
+      "category": "real-estate",
+      "taxonomy": "Heavy Action",
+      "problemsSolved": [
+        "rent-vs-buy"
+      ],
+      "requiresConcepts": [
+        "monte-carlo",
+        "opportunity-cost"
+      ],
+      "status": "exists"
+    },
+    {
+      "id": "real-estate-scenario",
+      "name": "Real Estate Scenario Analyzer",
+      "type": "tool",
+      "category": "real-estate",
+      "taxonomy": "Heavy Action",
+      "problemsSolved": [
+        "rent-vs-buy"
+      ],
+      "requiresConcepts": [
+        "sensitivity-analysis"
+      ],
+      "status": "exists"
+    },
+    {
+      "id": "loan-amortization",
+      "name": "Loan Amortization Calculator",
+      "type": "tool",
+      "category": "calculators",
+      "taxonomy": "Light Action",
+      "problemsSolved": [
+        "debt-payoff"
+      ],
+      "requiresConcepts": [
+        "amortization"
+      ],
+      "status": "exists"
+    },
+    {
+      "id": "scenario-analysis",
+      "name": "Scenario Analysis",
+      "type": "tool",
+      "category": "analysis",
+      "taxonomy": "Heavy Action",
+      "problemsSolved": [
+        "crisis-prep"
+      ],
+      "requiresConcepts": [
+        "sensitivity-analysis",
+        "robustness-analysis"
+      ],
+      "status": "exists"
+    },
+    {
+      "id": "personal-decision-modeler",
+      "name": "Personal Decision Modeler",
+      "type": "tool",
+      "category": "planning",
+      "taxonomy": "Heavy Action",
+      "problemsSolved": [
+        "custom"
+      ],
+      "requiresConcepts": [
+        "monte-carlo"
+      ],
+      "status": "exists"
+    },
+    {
+      "id": "retirement-calculator",
+      "name": "Retirement Number Calculator",
+      "type": "tool",
+      "category": "calculators",
+      "taxonomy": "Light Action",
+      "problemsSolved": [
+        "savings-target"
+      ],
+      "requiresConcepts": [
+        "monte-carlo"
+      ],
+      "status": "exists"
+    },
+    {
+      "id": "data-deck-builder",
+      "name": "Data Deck Builder",
+      "type": "tool",
+      "category": "data",
+      "taxonomy": "Heavy Action",
+      "problemsSolved": [
+        "custom"
+      ],
+      "requiresConcepts": [
+        "monte-carlo"
+      ],
+      "status": "exists"
+    },
+    {
+      "id": "financial-concepts",
+      "name": "Financial Concepts Page",
+      "type": "tool",
+      "category": "educational",
+      "taxonomy": "Light Clarity",
+      "problemsSolved": [],
+      "requiresConcepts": [],
+      "status": "exists"
+    },
+    {
+      "id": "simulator-gallery",
+      "name": "Financial Simulator Gallery",
+      "type": "tool",
+      "category": "educational",
+      "taxonomy": "Light Clarity",
+      "problemsSolved": [],
+      "requiresConcepts": [
+        "sensitivity-analysis"
+      ],
+      "status": "exists"
+    },
+    {
+      "id": "hidden-millionaire",
+      "name": "The Hidden Millionaire",
+      "type": "article",
+      "taxonomy": "Light Clarity",
+      "status": "exists",
+      "explainsConcepts": [
+        "human-capital"
+      ],
+      "connectsToTools": [
+        "job-offer-comparison",
+        "lifecycle-simulator"
+      ]
+    },
+    {
+      "id": "why-order-matters",
+      "name": "Why Order Matters",
+      "type": "article",
+      "taxonomy": "Light Clarity",
+      "status": "exists",
+      "explainsConcepts": [
+        "sequence-risk"
+      ],
+      "connectsToTools": [
+        "crisis-resilience",
+        "lifecycle-simulator"
+      ]
+    },
+    {
+      "id": "decisions-uncertainty",
+      "name": "Decisions Under Uncertainty",
+      "type": "article",
+      "taxonomy": "Light Clarity",
+      "status": "exists",
+      "explainsConcepts": [
+        "monte-carlo"
+      ],
+      "connectsToTools": [
+        "all simulators"
+      ]
+    },
+    {
+      "id": "time-diversification",
+      "name": "Why Your 60/40 Is Actually 99/1",
+      "type": "article",
+      "taxonomy": "Light Clarity",
+      "status": "exists",
+      "explainsConcepts": [
+        "time-diversification"
+      ],
+      "connectsToTools": [
+        "lifecycle-simulator",
+        "job-offer-comparison"
+      ]
+    },
+    {
+      "id": "sensitivity-analysis",
+      "name": "Which Assumptions Actually Matter?",
+      "type": "article",
+      "taxonomy": "Light Clarity",
+      "status": "exists",
+      "explainsConcepts": [
+        "sensitivity-analysis"
+      ],
+      "connectsToTools": [
+        "real-estate-scenario",
+        "job-offer-comparison",
+        "lifecycle-simulator"
+      ]
+    },
+    {
+      "id": "opportunity-cost",
+      "name": "The Price of Every Alternative Foregone",
+      "type": "article",
+      "taxonomy": "Light Clarity",
+      "status": "exists",
+      "explainsConcepts": [
+        "opportunity-cost"
+      ],
+      "connectsToTools": [
+        "mortgage-modeler",
+        "real-estate-scenario"
+      ]
+    },
+    {
+      "id": "loan-amortization-article",
+      "name": "Why Your Early Payments Are Mostly Interest",
+      "type": "article",
+      "taxonomy": "Light Clarity",
+      "status": "exists",
+      "explainsConcepts": [
+        "amortization"
+      ],
+      "connectsToTools": [
+        "loan-amortization"
+      ]
+    },
+    {
+      "id": "robustness-analysis",
+      "name": "A Good Plan Works Across Many Futures",
+      "type": "article",
+      "taxonomy": "Light Clarity",
+      "status": "exists",
+      "explainsConcepts": [
+        "robustness-analysis"
+      ],
+      "connectsToTools": [
+        "crisis-resilience",
+        "scenario-analysis"
+      ]
+    },
+    {
+      "id": "retirement-planning",
+      "name": "Your Retirement Number Is A Range, Not A Target",
+      "type": "article",
+      "taxonomy": "Light Clarity",
+      "status": "exists",
+      "explainsConcepts": [
+        "sequence-risk",
+        "monte-carlo"
+      ],
+      "connectsToTools": [
+        "lifecycle-simulator",
+        "retirement-calculator"
+      ]
+    },
+    {
+      "id": "concentrated-positions",
+      "name": "When Your Portfolio Is One Bet",
+      "type": "article",
+      "taxonomy": "Light Clarity",
+      "status": "exists",
+      "explainsConcepts": [
+        "human-capital"
+      ],
+      "connectsToTools": [
+        "lifecycle-simulator",
+        "job-offer-comparison"
+      ]
+    },
+    {
+      "id": "more-than-average",
+      "name": "More Than an Average",
+      "type": "article",
+      "taxonomy": "Heavy Clarity",
+      "status": "exists",
+      "explainsConcepts": [],
+      "connectsToTools": [
+        "all tools"
+      ]
+    },
+    {
+      "id": "a-way-out",
+      "name": "A Way Out",
+      "type": "article",
+      "taxonomy": "Heavy Clarity",
+      "status": "deferred",
+      "explainsConcepts": [
+        "monte-carlo",
+        "optimal-bet-sizing",
+        "human-capital"
+      ],
+      "connectsToTools": [
+        "lifecycle-simulator"
+      ]
+    },
+    {
+      "id": "bet-sizing-brief",
+      "name": "bet sizing",
+      "type": "brief",
+      "path": "docs/briefs/optimal-bet-sizing/",
+      "status": "complete",
+      "synthesizesInto": "GAP: needs article"
+    },
+    {
+      "id": "geometric-brief",
+      "name": "geometric",
+      "type": "brief",
+      "path": "docs/briefs/geometric-vs-arithmetic.brief.md",
+      "status": "complete",
+      "synthesizesInto": "GAP: needs visual"
+    },
+    {
+      "id": "regime-switching-brief",
+      "name": "regime switching",
+      "type": "brief",
+      "path": "docs/briefs/regime-switching/regime-switching.brief.md",
+      "status": "complete",
+      "synthesizesInto": "crisis-resilience tool"
+    }
+  ],
+  "edges": [
+    {
+      "from": "prob-job-decision",
+      "to": "job-offer-comparison",
+      "type": "solves",
+      "weight": 1
+    },
+    {
+      "from": "prob-job-decision",
+      "to": "hidden-millionaire",
+      "type": "solves",
+      "weight": 1
+    },
+    {
+      "from": "prob-retirement",
+      "to": "lifecycle-simulator",
+      "type": "solves",
+      "weight": 1
+    },
+    {
+      "from": "prob-retirement",
+      "to": "retirement-calculator",
+      "type": "solves",
+      "weight": 1
+    },
+    {
+      "from": "prob-retirement",
+      "to": "retirement-planning",
+      "type": "solves",
+      "weight": 1
+    },
+    {
+      "from": "prob-crisis-prep",
+      "to": "crisis-resilience",
+      "type": "solves",
+      "weight": 1
+    },
+    {
+      "from": "prob-crisis-prep",
+      "to": "scenario-analysis",
+      "type": "solves",
+      "weight": 1
+    },
+    {
+      "from": "prob-crisis-prep",
+      "to": "why-order-matters",
+      "type": "solves",
+      "weight": 1
+    },
+    {
+      "from": "prob-crisis-prep",
+      "to": "robustness-analysis",
+      "type": "solves",
+      "weight": 1
+    },
+    {
+      "from": "prob-rent-vs-buy",
+      "to": "mortgage-modeler",
+      "type": "solves",
+      "weight": 1
+    },
+    {
+      "from": "prob-rent-vs-buy",
+      "to": "real-estate-scenario",
+      "type": "solves",
+      "weight": 1
+    },
+    {
+      "from": "prob-rent-vs-buy",
+      "to": "opportunity-cost",
+      "type": "solves",
+      "weight": 1
+    },
+    {
+      "from": "prob-debt-payoff",
+      "to": "loan-amortization",
+      "type": "solves",
+      "weight": 1
+    },
+    {
+      "from": "prob-debt-payoff",
+      "to": "loan-amortization-article",
+      "type": "solves",
+      "weight": 1
+    },
+    {
+      "from": "prob-equity-risk",
+      "to": "lifecycle-simulator",
+      "type": "solves",
+      "weight": 1
+    },
+    {
+      "from": "prob-equity-risk",
+      "to": "concentrated-positions",
+      "type": "solves",
+      "weight": 1
+    },
+    {
+      "from": "prob-allocation",
+      "to": "lifecycle-simulator",
+      "type": "solves",
+      "weight": 1
+    },
+    {
+      "from": "prob-allocation",
+      "to": "time-diversification",
+      "type": "solves",
+      "weight": 1
+    },
+    {
+      "from": "prob-savings-target",
+      "to": "retirement-calculator",
+      "type": "solves",
+      "weight": 1
+    },
+    {
+      "from": "prob-savings-target",
+      "to": "lifecycle-simulator",
+      "type": "solves",
+      "weight": 1
+    },
+    {
+      "from": "prob-savings-target",
+      "to": "retirement-planning",
+      "type": "solves",
+      "weight": 1
+    },
+    {
+      "from": "lifecycle-simulator",
+      "to": "monte-carlo",
+      "type": "requires",
+      "weight": 0.8
+    },
+    {
+      "from": "lifecycle-simulator",
+      "to": "human-capital",
+      "type": "requires",
+      "weight": 0.8
+    },
+    {
+      "from": "lifecycle-simulator",
+      "to": "time-diversification",
+      "type": "requires",
+      "weight": 0.8
+    },
+    {
+      "from": "crisis-resilience",
+      "to": "sequence-risk",
+      "type": "requires",
+      "weight": 0.8
+    },
+    {
+      "from": "crisis-resilience",
+      "to": "monte-carlo",
+      "type": "requires",
+      "weight": 0.8
+    },
+    {
+      "from": "job-offer-comparison",
+      "to": "human-capital",
+      "type": "requires",
+      "weight": 0.8
+    },
+    {
+      "from": "mortgage-modeler",
+      "to": "monte-carlo",
+      "type": "requires",
+      "weight": 0.8
+    },
+    {
+      "from": "mortgage-modeler",
+      "to": "opportunity-cost",
+      "type": "requires",
+      "weight": 0.8
+    },
+    {
+      "from": "real-estate-scenario",
+      "to": "sensitivity-analysis",
+      "type": "requires",
+      "weight": 0.8
+    },
+    {
+      "from": "scenario-analysis",
+      "to": "sensitivity-analysis",
+      "type": "requires",
+      "weight": 0.8
+    },
+    {
+      "from": "scenario-analysis",
+      "to": "robustness-analysis",
+      "type": "requires",
+      "weight": 0.8
+    },
+    {
+      "from": "personal-decision-modeler",
+      "to": "monte-carlo",
+      "type": "requires",
+      "weight": 0.8
+    },
+    {
+      "from": "retirement-calculator",
+      "to": "monte-carlo",
+      "type": "requires",
+      "weight": 0.8
+    },
+    {
+      "from": "lifecycle-simulator",
+      "to": "time-diversification",
+      "type": "demonstrates",
+      "weight": 0.7
+    },
+    {
+      "from": "lifecycle-simulator",
+      "to": "human-capital",
+      "type": "demonstrates",
+      "weight": 0.7
+    },
+    {
+      "from": "lifecycle-simulator",
+      "to": "monte-carlo",
+      "type": "demonstrates",
+      "weight": 0.7
+    },
+    {
+      "from": "crisis-resilience",
+      "to": "sequence-risk",
+      "type": "demonstrates",
+      "weight": 0.7
+    },
+    {
+      "from": "job-offer-comparison",
+      "to": "human-capital",
+      "type": "demonstrates",
+      "weight": 0.7
+    },
+    {
+      "from": "loan-amortization",
+      "to": "amortization",
+      "type": "demonstrates",
+      "weight": 0.7
+    },
+    {
+      "from": "simulator-gallery",
+      "to": "sensitivity-analysis",
+      "type": "demonstrates",
+      "weight": 0.7
+    },
+    {
+      "from": "hidden-millionaire",
+      "to": "human-capital",
+      "type": "explains",
+      "weight": 0.6
+    },
+    {
+      "from": "why-order-matters",
+      "to": "sequence-risk",
+      "type": "explains",
+      "weight": 0.6
+    },
+    {
+      "from": "decisions-uncertainty",
+      "to": "monte-carlo",
+      "type": "explains",
+      "weight": 0.6
+    }
+  ],
+  "paths": [
+    {
+      "id": "career-optimizer",
+      "name": "Career Optimizer",
+      "goal": "Understand how career decisions compound into wealth",
+      "audience": "Professional comparing job offers",
+      "duration": "~1 hour",
+      "steps": [
+        {
+          "order": 1,
+          "contentId": "hidden-millionaire",
+          "type": "Light Clarity",
+          "purpose": "See your career as a $1M+ asset"
+        },
+        {
+          "order": 2,
+          "contentId": "job-offer-comparison",
+          "type": "Heavy Action",
+          "purpose": "Make an immediate decision with rigor"
+        },
+        {
+          "order": 3,
+          "contentId": "lifecycle-simulator",
+          "type": "Heavy Action",
+          "purpose": "See 30-year wealth impact of choice"
+        }
+      ]
+    },
+    {
+      "id": "retirement-confidence",
+      "name": "Retirement Confidence",
+      "goal": "Stress-tested retirement plan with confidence intervals",
+      "audience": "User planning retirement",
+      "duration": "2-3 hours across sessions",
+      "steps": [
+        {
+          "order": 1,
+          "contentId": "why-order-matters",
+          "type": "Light Clarity",
+          "purpose": "Understand why simple projections lie"
+        },
+        {
+          "order": 2,
+          "contentId": "decisions-uncertainty",
+          "type": "Light Clarity",
+          "purpose": "See why we simulate, not predict"
+        },
+        {
+          "order": 3,
+          "contentId": "lifecycle-simulator",
+          "type": "Heavy Action",
+          "purpose": "Model your trajectory"
+        },
+        {
+          "order": 4,
+          "contentId": "crisis-resilience",
+          "type": "Heavy Action",
+          "purpose": "Stress-test against bad sequences"
+        }
+      ]
+    },
+    {
+      "id": "crisis-preparedness",
+      "name": "Crisis Preparedness",
+      "goal": "Quantify and prepare for financial downturns",
+      "audience": "User worried about market crashes or job loss",
+      "duration": "1-2 hours",
+      "steps": [
+        {
+          "order": 1,
+          "contentId": "why-order-matters",
+          "type": "Light Clarity",
+          "purpose": "Understand sequence risk"
+        },
+        {
+          "order": 2,
+          "contentId": "crisis-resilience",
+          "type": "Heavy Action",
+          "purpose": "Quantify your safety net needs"
+        },
+        {
+          "order": 3,
+          "contentId": "scenario-analysis",
+          "type": "Heavy Action",
+          "purpose": "Test saved plans against scenarios"
+        }
+      ]
+    },
+    {
+      "id": "first-time-homebuyer",
+      "name": "First-Time Homebuyer",
+      "goal": "Make informed rent vs. buy decision",
+      "audience": "User considering home purchase",
+      "duration": "1-2 hours",
+      "steps": [
+        {
+          "order": 1,
+          "contentId": "loan-amortization",
+          "type": "Light Action",
+          "purpose": "Understand how mortgages work"
+        },
+        {
+          "order": 2,
+          "contentId": "mortgage-modeler",
+          "type": "Heavy Action",
+          "purpose": "Compare rent vs. buy"
+        },
+        {
+          "order": 3,
+          "contentId": "real-estate-scenario",
+          "type": "Heavy Action",
+          "purpose": "Model different scenarios"
+        },
+        {
+          "order": 4,
+          "contentId": "lifecycle-simulator",
+          "type": "Heavy Action",
+          "purpose": "See impact on long-term wealth"
+        }
+      ]
+    },
+    {
+      "id": "debt-optimizer",
+      "name": "Debt Optimizer",
+      "goal": "Understand whether to prepay loans",
+      "audience": "User with debt wondering about prepayment",
+      "duration": "30-60 minutes",
+      "steps": [
+        {
+          "order": 1,
+          "contentId": "loan-amortization",
+          "type": "Light Action",
+          "purpose": "See prepayment impact visually"
+        },
+        {
+          "order": 2,
+          "contentId": "lifecycle-simulator",
+          "type": "Heavy Action",
+          "purpose": "Compare prepay vs. invest"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "generatedAt": "2025-12-29T07:25:38.058Z",
+    "sourceFile": "docs/products/CONTENT_GRAPH.md"
+  }
+}
